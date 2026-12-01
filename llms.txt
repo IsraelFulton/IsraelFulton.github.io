@@ -1,0 +1,33 @@
+---
+layout: null
+sitemap: false
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description | strip_newlines | strip }}
+
+Canonical site: {{ '/' | absolute_url }}
+Atom feed: {{ '/feed.xml' | absolute_url }}
+
+## Core Pages
+
+- [Home]({{ '/' | absolute_url }}): Overview of Israel Fulton's work in economics, institutions, and technology.
+- [About]({{ '/about/' | absolute_url }}): Background, education, and research interests.
+- [Projects]({{ '/projects/' | absolute_url }}): Independent empirical research, law-and-economics writing, and pro bono analytical work.
+- [Writing]({{ '/writing/' | absolute_url }}): Essays in Limiting Factors and research notes.
+- [Contact]({{ '/contact/' | absolute_url }}): Email and public profiles.
+
+## Projects
+{% assign published_projects = site.projects | where_exp: "p", "p.published != false" | sort: "order" %}{% for project in published_projects %}
+- [{{ project.title }}]({{ project.url | absolute_url }}){% if project.category %} ({{ project.category }}{% if project.date %}, {{ project.date | date: "%Y-%m-%d" }}{% endif %}){% endif %}: {{ project.summary | default: project.excerpt | strip_newlines | strip }}{% if project.paper_url %} [Download PDF]({{ project.paper_url | absolute_url }}){% endif %}{% endfor %}
+
+## Selected Writing
+{% for essay in site.data.writing %}
+- [{{ essay.title }}]({{ essay.url }}) ({{ essay.publication }}, {{ essay.date | date: "%Y-%m-%d" }}): {{ essay.summary | strip_newlines | strip }}{% endfor %}
+
+## Contact & Profiles
+
+- Email: {{ site.email }}
+{% assign profile = site.data.authors[site.author] %}{% for link in profile.links %}{% unless link.url contains 'mailto:' %}- [{{ link.label }}]({{ link.url }})
+{% endunless %}{% endfor %}

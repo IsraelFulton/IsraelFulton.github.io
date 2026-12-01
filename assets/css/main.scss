@@ -116,6 +116,10 @@ $quiet-border: rgba(255, 255, 255, 0.16);
   border: 2px solid $quiet-border;
 }
 
+.masthead {
+  z-index: 30;
+}
+
 .greedy-nav a {
   font-weight: 600;
 }
@@ -209,6 +213,40 @@ $quiet-border: rgba(255, 255, 255, 0.16);
   margin-top: 2em;
 }
 
+.page__content figure {
+  margin: 1.75em 0;
+
+  figcaption {
+    margin-top: 0.65em;
+    color: $muted-text;
+    font-size: 0.85em;
+    line-height: 1.55;
+  }
+}
+
+.page__content table {
+  display: table;
+  width: 100%;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.55;
+
+  th, td {
+    padding: 0.65em 0.75em;
+    border-bottom: 1px solid $quiet-border;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    border-bottom: 2px solid $quiet-border;
+    color: $muted-text;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+}
+
 /* A visible outline supplements link color for keyboard navigation. */
 a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 2px solid $link-color;
@@ -228,6 +266,71 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Keep author links inline below the desktop sidebar breakpoint so the Follow
+   dropdown never overlaps page headings or hides links from agents. */
+@media (max-width: 63.9375em) {
+  .sidebar > div[itemscope] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em 0.75em;
+  }
+
+  .author__avatar {
+    display: block;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+
+    img {
+      display: block;
+      width: 56px;
+      height: 56px;
+      max-width: 56px;
+    }
+  }
+
+  .author__content {
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+
+  .author__urls-wrapper {
+    display: block;
+    flex: 1 0 100%;
+    z-index: auto;
+    cursor: default;
+
+    button {
+      display: none;
+    }
+  }
+
+  .author__urls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 1.1em;
+    position: static;
+    margin: 0.25em 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    a {
+      margin-bottom: 0;
+      padding: 0.2em 0;
+      font-size: 0.9em;
+    }
+  }
 }
 
 @media (max-width: 48em) {

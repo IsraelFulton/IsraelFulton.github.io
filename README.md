@@ -29,6 +29,7 @@ Build and preview the proposed branch before merging. The existing GitHub Pages 
 - `_posts/`: local posts. The original June 2025 introduction remains at `/meta/hello-world/`, labeled as an archive item.
 - `_data/authors.yml`: public profile and social links; `_config.yml` holds the primary email and canonical identity.
 - `feed.xml`: a summary-only Atom feed combining public projects, curated external essays, and substantive local posts. Site housekeeping notes and drafts are excluded; external essays link to their original publication URLs. Publication dates remain stable, and `last_modified_at` records substantive updates.
+- `llms.txt`: a plain-Markdown index at `/llms.txt` generated automatically from `_config.yml`, `_projects/`, `_data/writing.yml`, and `_data/authors.yml` for AI agents and lightweight crawlers.
 - `assets/images/social/`: editable SVG sources and 1200 × 630 PNG exports for project link previews. Update both formats together; project front matter points to the PNG and provides its alternative text and dimensions.
 - `assets/css/main.scss`: small overrides after the original theme imports.
 
@@ -36,7 +37,7 @@ Build and preview the proposed branch before merging. The existing GitHub Pages 
 
 Copy `_templates/project-case-study.md` into `_projects/<slug>.md`. Replace every bracketed placeholder with verified content and set `published: true` only when ready. Set `featured: true` for homepage inclusion and use `order` to control display. The project URL is `/projects/<filename>/`.
 
-Set `date` to the actual case-study publication date so it stays stable between builds. Write in first person about what you studied, did, and learned; choose headings that fit the work. Use two or three concrete sentences in `summary` for the shared cards. An optional `subtitle` provides a descriptive title beneath the main heading. Project dates remain in metadata, while `show_date: false` suppresses the visible date. Do not imply completed outcomes, publication, or peer review. Client identities, confidential work, private repository URLs, licensed raw records, and unapproved manuscripts do not belong in the site source or output.
+Set `date` to the actual case-study publication date so it stays stable between builds. Write in first person about what you studied, did, and learned; choose headings that fit the work. Use two or three concrete sentences in `summary` for the shared cards. An optional `subtitle` provides a descriptive title beneath the main heading, and an optional `paper_url` links a public PDF in `llms.txt` and `Article` JSON-LD. Project dates remain in metadata, while `show_date: false` suppresses the visible date. Do not imply completed outcomes, publication, or peer review. Client identities, confidential work, private repository URLs, licensed raw records, and unapproved manuscripts do not belong in the site source or output.
 
 The SeatData and First Amendment pages describe verified research. Keep authoring placeholders in this unpublished template only; omit unavailable resources and empty sections from public pages. No private datasets or manuscripts are copied into the repository.
 

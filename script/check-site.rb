@@ -91,7 +91,7 @@ end
 post = pages[root + "meta/hello-world/index.html"]
 errors << "Original post lost its visible publication date" unless post&.css("time")&.any? { |time| time["datetime"].to_s.start_with?("2025-06-21") }
 homepage = pages[root + "index.html"]
-errors << "Homepage headline changed" unless homepage&.at_css("h1")&.text&.strip == "Economics, institutions, and technology."
+errors << "Homepage headline changed" unless homepage&.at_css("h1")&.text&.strip == "Economics, institutions, and technology"
 errors << "Introductory post is featured as recent work" if homepage&.text&.match?(/Hello, World!|Recent Posts/)
 errors << "Stale coming-soon copy" if pages.values.any? { |doc| doc.text.match?(/coming soon/i) }
 %w[README.md Gemfile Gemfile.lock script/check-site.rb _templates/project-case-study.md docs/].each do |path|
@@ -159,5 +159,40 @@ updates = entries.map do |entry|
 end
 errors << "Feed update timestamp should follow content, not build time" unless updates.any? && Time.iso8601(feed.at_xpath("/atom:feed/atom:updated", ns)&.text.to_s) == updates.max
 
+# AI-agent discovery and project-level structured data.
+llms_path = root + "llms.txt"
+if llms_path.file?
+  llms = llms_path.read
+  errors << "llms.txt should start with the site title" unless llms.start_with?("# #{config.fetch('title')}\n")
+  errors << "llms.txt missing contact email" unless llms.include?(config.fetch("email"))
+  errors << "llms.txt missing SeatData PDF link" unless llms.include?(config.fetch("url") + "/assets/papers/ken-carson-ticket-study.pdf")
+  errors << "llms.txt should not include excluded routes" if llms.include?("/meta/hello-world/") || llms.include?("/404.html")
+  expected_feed_links.each do |url|
+    errors << "llms.txt missing #{url}" unless llms.include?(url)
+  end
+else
+  errors << "Missing llms.txt"
+end
+
+projects_collection = schemas.call("projects/index.html").find { |item| item["@type"] == "CollectionPage" }
+collection_urls = projects_collection&.dig("mainEntity", "itemListElement")&.map { |item| item["url"] } || []
+expected_project_urls = pages.fetch(root + "projects/index.html").css(".project-card h3 a").map { |link| URI.join(config.fetch("url"), link["href"]).to_s }
+errors << "Projects page needs CollectionPage ItemList matching published projects" unless projects_collection && collection_urls == expected_project_urls
+
+expected_project_urls.each do |project_url|
+  rel_path = URI(project_url).path.delete_prefix("/") + "index.html"
+  article = schemas.call(rel_path).find { |item| item["@type"] == "Article" }
+  errors << "#{rel_path}: missing valid Article JSON-LD" unless article && article["headline"].to_s.strip != "" && article["url"] == project_url && article.dig("author", "name") == author.fetch("name") && !article["datePublished"].to_s.empty?
+  if rel_path == "projects/seatdata/index.html"
+    pdf_url = config.fetch("url") + "/assets/papers/ken-carson-ticket-study.pdf"
+    errors << "#{rel_path}: missing associatedMedia PDF in Article JSON-LD" unless article&.dig("associatedMedia", "contentUrl") == pdf_url
+  end
+end
+
+seatdata_doc = pages.fetch(root + "projects/seatdata/index.html")
+seatdata_figures = seatdata_doc.css("figure")
+errors << "projects/seatdata/index.html: every figure needs a non-empty figcaption" unless seatdata_figures.any? && seatdata_figures.all? { |fig| !fig.at_css("figcaption")&.text.to_s.strip.empty? }
+errors << "projects/seatdata/index.html: missing summary findings table" unless seatdata_doc.css("table tbody tr").size >= 4
+
 abort errors.join("\n") unless errors.empty?
-puts "PASS: #{files.size} HTML pages; routes, links/fragments, assets, unique metadata, identity schema, indexability, sitemap, project share cards, Atom feed, contact consistency, and publishing boundaries."
+puts "PASS: #{files.size} HTML pages; routes, links/fragments, assets, unique metadata, identity/article schema, llms.txt, indexability, sitemap, project share cards, Atom feed, contact consistency, and publishing boundaries."

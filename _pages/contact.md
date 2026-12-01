@@ -1,7 +1,7 @@
 ---
 title: "Contact"
 permalink: /contact/
-excerpt: "Reach Israel Fulton by email, or connect on X, LinkedIn, GitHub, and Substack."
+excerpt: "Reach Israel Fulton by email, or connect on LinkedIn, X, GitHub, and Substack."
 ---
 
 The best way to reach me is by email: [{{ site.email }}](mailto:{{ site.email }}).
