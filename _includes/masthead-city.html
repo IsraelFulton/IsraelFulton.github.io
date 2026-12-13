@@ -1,0 +1,24 @@
+{% assign section = page.scene %}
+{% if page.collection == 'projects' %}{% assign section = 'projects' %}{% endif %}
+{% if page.collection == 'posts' %}{% assign section = 'writing' %}{% endif %}
+<header class="frame" id="top">
+  <div class="utility">
+    {% if page.scene == 'home' %}
+      <div class="location"><a class="monogram" href="#content" aria-label="Israel Fulton, homepage">IF</a>Washington, D.C.</div>
+    {% else %}
+      <div class="identity">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="Israel Fulton, home"><span class="monogram" aria-hidden="true">IF</span><span class="name">{{ site.title }}</span></a>
+        <span class="location">Washington, D.C.</span>
+      </div>
+    {% endif %}
+    <nav class="toplinks" aria-label="Main">
+      {% for item in site.data.navigation.main %}
+        {% assign key = item.title | downcase %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif key == section %} aria-current="location"{% endif %}>{{ item.title | escape }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  {% if page.scene == 'home' %}
+    <div class="mast"><h1>{{ site.title | escape }}</h1><p class="deck">{{ page.title | escape }}</p></div>
+  {% endif %}
+</header>

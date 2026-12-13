@@ -1,0 +1,58 @@
+.mast {display:flex;align-items:baseline;gap:3rem;justify-content:space-between;padding:clamp(19px,2.1vw,35px) 0 clamp(16px,1.9vw,30px);border-bottom:4px double var(--strong)}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {font-weight:400;font-family:var(--display);text-wrap:pretty}
+h1 {font-size:clamp(72px,7.6vw,124px);line-height:.95;letter-spacing:-.056em}
+.deck {font:italic clamp(22px,2.4vw,38px)/1.15 var(--display);color:var(--muted);letter-spacing:-.025em}
+.lead {display:grid;grid-template-columns:minmax(0,1.73fr) minmax(0,1fr);gap:clamp(30px,3.5vw,56px);align-items:center;padding:clamp(22px,2.2vw,36px) 0;border-bottom:1px solid var(--strong)}
+.plate img {display:block;width:100%;height:auto;background:var(--paper)}
+.intro {font:clamp(20px,1.68vw,27px)/1.31 var(--display);letter-spacing:-.015em}
+.intro a {white-space:nowrap}
+.intro a,.support a {text-decoration:underline;text-decoration-color:var(--line)}
+.intro a:hover,.support a:hover {text-decoration-color:var(--accent)}
+.support {font-size:clamp(18px,1.36vw,21px);line-height:1.42;color:var(--muted);margin:1.05rem 0 1.25rem}
+.profile {display:flex;gap:14px;align-items:center;font-size:16px}
+.avatar {width:42px;height:42px;object-fit:cover;object-position:center;border-radius:50%;border:1px solid var(--line)}
+.profile a {color:var(--accent)}
+.profile a + a {border-left:1px solid var(--line);padding-left:14px}
+.section-link,.more {font-size:16px;line-height:1.45;color:var(--accent);font-weight:500}
+.section-link span,.more span {margin-left:3px;white-space:nowrap}
+.writing {display:grid;grid-template-columns:minmax(165px,.65fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,2.8vw,46px);padding:clamp(28px,3vw,46px) 0;border-bottom:1px solid var(--strong)}
+h2 {font-size:clamp(31px,3vw,47px);line-height:1.05;letter-spacing:-.045em}
+.section-intro {display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.section-intro h2 {margin-bottom:8px}
+.essay {padding-left:clamp(18px,2.1vw,34px);border-left:1px solid var(--line)}
+.meta {font:600 12px/1.45 var(--display);letter-spacing:.105em;text-transform:uppercase;color:var(--accent)}
+h3 {font-size:clamp(25px,2.2vw,36px);line-height:1.08;letter-spacing:-.028em;margin:.48em 0 .4em}
+.summary {font:18px/1.42 var(--display);color:var(--muted);text-wrap:pretty}
+.projects {padding:clamp(28px,3vw,46px) 0}
+.section-head {display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}
+.project-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.3vw,54px)}
+.project {display:flex;flex-direction:column;align-items:flex-start}
+.project h3 {font-size:clamp(25px,1.95vw,31px)}
+.project .more {margin-top:auto;padding-top:17px}
+
+@media(max-width:1000px) {
+ .utility {gap:22px}.lead {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}.support {margin:.75rem 0}
+ .writing {grid-template-columns:1fr 1fr}.section-intro {grid-column:1/-1;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:8px 20px}.section-intro h2 {margin:0 auto 0 0}
+ .essay:first-of-type {border:0;padding-left:0}.summary {font-size:17px}
+}
+@media(max-width:760px) {
+ .frame {width:90%}.utility {flex-wrap:wrap;gap:0;justify-content:space-between;padding:12px 0}.location {font-size:15px}
+ .toplinks {order:3;justify-content:space-between;width:100%;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:17px}
+ .mast {display:block;padding:18px 0 16px}.mast h1 {font-size:clamp(57px,11vw,84px)}.deck {font-size:clamp(19px,3.8vw,24px);margin-top:8px}
+ .lead {grid-template-columns:1fr;gap:20px;padding:18px 0 24px}.intro {font-size:23px}.support {font-size:18px;margin:12px 0 15px}.avatar {width:36px;height:36px}
+ .project-grid {grid-template-columns:1fr;gap:20px}.project + .project {border-top:1px solid var(--line);padding-top:20px}
+ .project h3,.essay h3 {font-size:27px}.project .more {padding-top:10px}
+}
+@media(max-width:540px) {
+ .writing {grid-template-columns:1fr;gap:22px}.section-intro {display:block}
+ .section-intro h2 {margin-bottom:9px}.section-intro a {display:inline-block;margin:0 15px 3px 0}
+ .essay {border:0;border-top:1px solid var(--line);padding:17px 0 0}.essay:first-of-type {border-top:1px solid var(--line);padding-top:17px}
+ .section-head {align-items:baseline;flex-wrap:wrap;gap:10px 14px}.section-head a {white-space:nowrap}
+ .profile {gap:10px;flex-wrap:wrap}
+}
+
+.arrow {vertical-align:-.07em;width:.9em;height:.77em}
+
+.plate {position:relative;view-transition-name:river-view}
+.plate .square {left:25%;width:12%;top:36%;height:29%;min-height:38px}

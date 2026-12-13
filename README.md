@@ -1,6 +1,6 @@
 # IsraelFulton.github.io
 
-Personal homepage at **https://israelfulton.com**, built with Jekyll, GitHub Pages, and Minimal Mistakes **4.24.0**, using the existing dark skin. `CNAME` and the canonical domain stay unchanged. No framework or deployment migration is required.
+Personal homepage at **https://israelfulton.com**, built with Jekyll and GitHub Pages. The illustrated city uses custom layouts, styles and scripts. Minimal Mistakes **4.24.0** supplies the SEO include.
 
 ## Local build and review
 
@@ -24,18 +24,22 @@ Build and preview the proposed branch before merging. The existing GitHub Pages 
 - `index.md`: introduction and selected projects/writing; no automatic recent-post archive.
 - `_pages/`: About, Projects, Writing, and Contact; included as standalone pages so they have no synthetic publication dates or post pagination. Existing URLs are preserved.
 - `_projects/`: case studies, rendered by `_layouts/project.html`.
-- `_includes/project-card.html`: shared card used on the homepage and Projects page.
+- `_includes/project-card.html`: homepage cards for featured projects.
 - `_data/writing.yml`: curated external essays/publications with real publication dates.
 - `_posts/`: local posts. The original June 2025 introduction remains at `/meta/hello-world/`, labeled as an archive item.
 - `_data/authors.yml`: public profile and social links; `_config.yml` holds the primary email and canonical identity.
 - `feed.xml`: a summary-only Atom feed combining public projects, curated external essays, and substantive local posts. Site housekeeping notes and drafts are excluded; external essays link to their original publication URLs. Publication dates remain stable, and `last_modified_at` records substantive updates.
 - `llms.txt`: a plain-Markdown index at `/llms.txt` generated automatically from `_config.yml`, `_projects/`, `_data/writing.yml`, and `_data/authors.yml` for AI agents and lightweight crawlers.
 - `assets/images/social/`: editable SVG sources and 1200 × 630 PNG exports for project link previews. Update both formats together; project front matter points to the PNG and provides its alternative text and dimensions.
-- `assets/css/main.scss`: small overrides after the original theme imports.
+- `_layouts/riverside.html` provides the shared page shell. The five scenes each have their own layout. Project details, posts and the 404 page share `_layouts/article.html`.
+- `assets/css/` contains the shared and page-specific styles. The illustrations in `assets/images/city/` use the same framing as the links in `_data/landmarks.yml`. The latter stores each link’s destination and percentage coordinates for desktop and mobile.
+- To verify the interactions, open a project from the easel and follow “All projects” back to that sheet. Cycle the newsstand, choose a different piece from the archive, and check that the front page changes. Test the landmarks with keyboard and touch.
 
 ### Add a project
 
 Copy `_templates/project-case-study.md` into `_projects/<slug>.md`. Replace every bracketed placeholder with verified content and set `published: true` only when ready. Set `featured: true` for homepage inclusion and use `order` to control display. The project URL is `/projects/<filename>/`.
+
+The easel and index automatically include published projects in order. New projects get a title sheet by default. For a custom drawing, add an entry keyed by slug in `_data/studio.yml` and a matching inline diagram at `_includes/studio/<slug>.svg`. Give each diagram unique element IDs.
 
 Set `date` to the actual case-study publication date so it stays stable between builds. Write in first person about what you studied, did, and learned; choose headings that fit the work. Use two or three concrete sentences in `summary` for the shared cards. An optional `subtitle` provides a descriptive title beneath the main heading, and an optional `paper_url` links a public PDF in `llms.txt` and `Article` JSON-LD. Project dates remain in metadata, while `show_date: false` suppresses the visible date. Do not imply completed outcomes, publication, or peer review. Client identities, confidential work, private repository URLs, licensed raw records, and unapproved manuscripts do not belong in the site source or output.
 
@@ -45,8 +49,6 @@ The SeatData and First Amendment pages describe verified research. Keep authorin
 
 Add a verified public link, exact title, publication date, publication name, kind, and concise description to `_data/writing.yml`. The same entries supply the homepage and Writing page. Keep preferred entries first; the homepage shows the first two. Other publications can use the same format.
 
+To choose the lead paper independently of archive order, mark one piece with `front_page: true`. Optional `lead` and `small` fields specify headline line breaks with a vertical bar. `engraving` selects an illustration from the four panels in reading order, numbered 0 through 3. The archive, paper links and summaries use the same entries.
+
 For a local essay or research note, add a Markdown post in `_posts/` with a title, date, excerpt, and optional `kind: research-note`. The Notes section appears only when an entry exists. Use `kind: site-note` for housekeeping posts to keep them out of the selected work.
-
-## Review boundaries
-
-This branch is prepared for review, not deployment. Research descriptions and editorial choices should be reviewed before merging. The website makes no new claim about consulting clients, validated ticket-buying performance, or a published First Amendment manuscript.

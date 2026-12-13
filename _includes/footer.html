@@ -1,0 +1,13 @@
+<footer>
+  <div class="frame">
+    <div class="footrow">
+      <a href="{% if page.url == '/' %}#top{% else %}{{ '/' | relative_url }}{% endif %}" class="return"><svg viewBox="0 0 22 16" stroke="currentColor" stroke-width="1.25" fill="none" aria-hidden="true"><path d="M8 1 1 8 8 15 M1 8 H22"/></svg>Home</a>
+      <nav class="social" aria-label="Social links">
+        {% for link in site.data.authors[site.author].links %}
+          <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+    <div class="colophon"><p>© {{ site.time | date: '%Y' }} {{ site.title | escape }}</p><a href="{{ '/feed.xml' | relative_url }}" >Feed</a></div>
+  </div>
+</footer>

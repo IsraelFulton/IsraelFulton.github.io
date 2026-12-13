@@ -1,0 +1,41 @@
+.paper {position:absolute;display:block;mix-blend-mode:multiply;color:#162b3b}
+.paper[data-slot="0"] {left:32.68%;top:14.78%;width:28.9%;height:62.77%}
+.paper[data-slot="1"] {left:64.78%;top:39.5%;width:14%;height:38%}
+.paper[data-slot="2"] {left:80.86%;top:39.5%;width:13.28%;height:38%}
+.paper > svg {display:block;width:100%;height:100%;fill:currentColor;font-family:var(--display)}
+.paper[data-slot="0"] > svg:last-child,.paper:not([data-slot="0"]) > svg:first-child {display:none}
+.paper:hover {text-decoration:none;color:#162b3b}
+.paper:focus-visible {outline-offset:-3px}
+.masthead,.headline {font-weight:700;letter-spacing:-.03em}
+.masthead {letter-spacing:-.053em}
+.read {color:#923615;fill:currentColor}
+.paper:is(:hover,:focus-visible) :is(.headline,.read) {fill:#8b2e15}
+.paper:is(:hover,:focus-visible) .read text {text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1.5px}
+.section-head {display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--strong)}
+.section-head .go {display:block}
+.section-head svg {vertical-align:-.1em}
+.section-head h2 {border:0}
+.item {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 154px}
+.item .kind {font-size:14px;font-weight:400;letter-spacing:.075em}
+.item.current .action::before {content:"";background:var(--accent);width:6px;height:6px;transform:rotate(45deg);margin-right:4px}
+
+@media(max-width:900px) {
+  .item {grid-template-columns:1fr auto}
+  .brief h2 {text-wrap:balance}
+  .section-head {border-color:var(--line)}
+}
+@media(max-width:600px) {
+  .item {grid-template-columns:1fr}
+  .item .kind {font-size:12px}
+  .item .action {grid-column:1}
+  .section-head .go span {display:none}
+  .stand .portal span {font-size:15px;padding:6px 9px;bottom:90%}
+}
+.stand .paper[data-slot="0"]:focus {outline-offset:-2px;outline:2px solid #883618}
+.stand .paper[data-slot="0"]:focus .read text {text-decoration:underline;text-underline-offset:.16em}
+
+.archive-note {margin-top:1.4em;color:var(--muted);font:18px/1.45 var(--display)}
+.archive-note summary {width:fit-content;padding-block:.45em;cursor:pointer;color:var(--accent)}
+.archive-note summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.archive-note a,.archive-note summary:hover {text-decoration:underline;text-underline-offset:.2em}
+.archive-note a {color:var(--accent)}

@@ -1,0 +1,26 @@
+---
+layout: riverside
+---
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<clipPath id="window" clipPathUnits="objectBoundingBox"><path d="M.025 .98 V.42 Q.025 .157 .5 .025 Q.975 .157 .975 .42 V.98 Z"/></clipPath>
+</defs></svg>
+
+  <figure class="scene">
+    <div class="panorama">
+      <img id="arcade" width="1750" height="700" fetchpriority="high" alt="A Black man with a notebook walks through the sunlit, turquoise-tiled arches of a riverside reading room. Across the water, a crane is lowering the red girder into place." src="{{ '/assets/images/city/arcade.webp' | relative_url }}">
+      {% include landmarks.html %}
+    </div>
+  </figure>
+  <article class="biography" aria-labelledby="about-title">
+    <figure class="profile">
+      <div class="arch">
+        <img src="{{ '/assets/images/city/portrait.jpg' | relative_url }}" width="540" height="810" alt="Portrait of Israel Fulton">
+        <svg class="trim" aria-hidden="true" viewBox="0 0 300 381" fill="none" stroke="currentColor" stroke-width="1.05"><path vector-effect="non-scaling-stroke" d="M1 380V160 Q1 54 150 1 Q299 54 299 160V380Z"/></svg>
+      </div>
+      <figcaption>Israel Fulton</figcaption>
+    </figure>
+    <div class="text">
+      <h1 id="about-title">About me</h1>
+      <div class="bio">{{ content }}</div>
+    </div>
+  </article>

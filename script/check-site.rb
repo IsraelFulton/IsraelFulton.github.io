@@ -15,7 +15,7 @@ errors = []
 files = root.glob("**/*.html")
 pages = files.to_h { |file| [file, Nokogiri::HTML(file.read)] }
 
-%w[index.html about/index.html projects/index.html writing/index.html contact/index.html meta/hello-world/index.html projects/seatdata/index.html projects/first-amendment/index.html 404.html].each do |path|
+%w[index.html about/index.html projects/index.html writing/index.html contact/index.html meta/hello-world/index.html projects/matching-survey-responses/index.html projects/seatdata/index.html projects/first-amendment/index.html 404.html].each do |path|
   errors << "Missing preserved or expected route: #{path}" unless (root + path).file?
 end
 
@@ -91,7 +91,8 @@ end
 post = pages[root + "meta/hello-world/index.html"]
 errors << "Original post lost its visible publication date" unless post&.css("time")&.any? { |time| time["datetime"].to_s.start_with?("2025-06-21") }
 homepage = pages[root + "index.html"]
-errors << "Homepage headline changed" unless homepage&.at_css("h1")&.text&.strip == "Economics, institutions, and technology"
+errors << "Homepage name changed" unless homepage&.at_css("h1")&.text&.strip == config.fetch("title")
+errors << "Homepage headline changed" unless homepage&.at_css(".mast .deck")&.text&.strip == "Economics, institutions, and technology"
 errors << "Introductory post is featured as recent work" if homepage&.text&.match?(/Hello, World!|Recent Posts/)
 errors << "Stale coming-soon copy" if pages.values.any? { |doc| doc.text.match?(/coming soon/i) }
 %w[README.md Gemfile Gemfile.lock script/check-site.rb _templates/project-case-study.md docs/].each do |path|
@@ -145,6 +146,8 @@ ns = { "atom" => "http://www.w3.org/2005/Atom" }
 entries = feed.xpath("/atom:feed/atom:entry", ns)
 feed_links = entries.map { |entry| entry.at_xpath("atom:link[@rel='alternate']", ns)&.[]("href") }
 expected_feed_links = pages.fetch(root + "writing/index.html").css(".writing-list h3 a").map { |link| link["href"] } + pages.fetch(root + "projects/index.html").css(".project-card h3 a").map { |link| URI.join(config.fetch("url"), link["href"]).to_s }
+errors << "Writing archive has no entries" if pages.fetch(root + "writing/index.html").css(".writing-list h3 a").empty?
+errors << "Project index has no entries" if pages.fetch(root + "projects/index.html").css(".project-card h3 a").empty?
 errors << "Feed omits selected writing or research" unless (expected_feed_links - feed_links).empty?
 errors << "Feed contains duplicate entries or housekeeping notes" unless feed_links.uniq == feed_links && !feed_links.include?(config.fetch("url") + "/meta/hello-world/")
 errors << "Feed author is inconsistent" unless feed.at_xpath("/atom:feed/atom:author/atom:name", ns)&.text == author.fetch("name")
@@ -193,6 +196,21 @@ seatdata_doc = pages.fetch(root + "projects/seatdata/index.html")
 seatdata_figures = seatdata_doc.css("figure")
 errors << "projects/seatdata/index.html: every figure needs a non-empty figcaption" unless seatdata_figures.any? && seatdata_figures.all? { |fig| !fig.at_css("figcaption")&.text.to_s.strip.empty? }
 errors << "projects/seatdata/index.html: missing summary findings table" unless seatdata_doc.css("table tbody tr").size >= 4
+
+# Every illustrated choice should have an equivalent, ordinary link in the index.
+{ "projects" => ".print", "writing" => ".paper" }.each do |section, selector|
+  doc = pages.fetch(root + "#{section}/index.html")
+  sheets = doc.css(selector).map { |a| a["href"] }
+  brief = doc.css(".brief .go").map { |a| a["href"] }
+  index = doc.css(".item h3 a").map { |a| a["href"] }
+  errors << "#{section}: inconsistent illustrated links" unless sheets == brief && sheets.sort == index.sort && sheets.uniq == sheets
+  errors << "#{section}: wrong initial selection" unless doc.at_css(".item.current h3 a")&.[]("href") == sheets.first
+end
+%w[index.html about/index.html projects/index.html writing/index.html contact/index.html].each do |path|
+  doc = pages.fetch(root + path)
+  errors << "#{path}: missing illustrated links" if doc.css("a.landmark").empty?
+  errors << "#{path}: unexpected theme credit" if doc.at_css("footer")&.text&.include?("Powered by")
+end
 
 abort errors.join("\n") unless errors.empty?
 puts "PASS: #{files.size} HTML pages; routes, links/fragments, assets, unique metadata, identity/article schema, llms.txt, indexability, sitemap, project share cards, Atom feed, contact consistency, and publishing boundaries."

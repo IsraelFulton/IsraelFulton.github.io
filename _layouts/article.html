@@ -1,0 +1,29 @@
+---
+layout: riverside
+---
+<article aria-labelledby="title">
+  <div class="heading">
+    {% if page.collection == 'projects' %}
+      <p class="kind">{{ page.category | escape }}</p>
+    {% elsif page.show_date and page.date %}
+      <p class="kind">{% include publication-date.html date=page.date %}</p>
+    {% elsif page.url == '/404.html' %}
+      <p class="kind">404</p>
+    {% endif %}
+    <h1 id="title">{{ page.title | escape | replace: 'Ken Carson', '<span class="together">Ken Carson</span>' | replace: '1,000 concerts', '<span class="together">1,000 concerts</span>' | replace: 'First Amendment', '<span class="together">First Amendment</span>' }}</h1>
+    {% if page.subtitle %}<p class="subtitle">{{ page.subtitle | escape }}</p>{% endif %}
+  </div>
+  <div class="prose">{{ content | replace: '<th>', '<th scope="col">' }}</div>
+  {% if page.collection == 'projects' or page.collection == 'posts' %}
+    {% if page.collection == 'projects' %}
+      {% assign back = '/projects/?project=' | append: page.slug %}
+      {% assign label = 'All projects' %}
+    {% else %}
+      {% assign back = '/writing/#archive' %}
+      {% assign label = 'Writing archive' %}
+    {% endif %}
+    <div class="end">
+      <a class="return" href="{{ back | relative_url }}"><svg viewBox="0 0 22 16" stroke="currentColor" stroke-width="1.25" fill="none" aria-hidden="true"><path d="M8 1 1 8 8 15 M1 8 H22"/></svg>{{ label }}</a>
+    </div>
+  {% endif %}
+</article>

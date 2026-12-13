@@ -1,0 +1,60 @@
+---
+layout: riverside
+---
+{% assign archive = site.data.writing %}
+{% assign featured = archive | where: 'front_page', true %}
+{% assign others = archive | where_exp: 'piece', 'piece.front_page != true' %}
+{% assign issues = featured | concat: others %}
+{% assign first_issue = issues | first %}
+{% include pager.html target="archive" label="Archive" choose="Choose the front page" unit="front page" count=issues.size %}
+<div class="studio stand" role="group" aria-label="Limiting Factors newsstand">
+  <img class="illustration" width="1859" height="846" fetchpriority="high" alt="Under a striped awning, a man in a cream shirt sorts newspapers. Across the square, the fountain on the front page stands beneath a high-rise where a crane is lifting a steel beam." src="{{ '/assets/images/city/square.webp' | relative_url }}">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><image id="cuts" width="1774" height="887" href="{{ '/assets/images/city/engravings.webp' | relative_url }}"/></defs></svg>
+  <div id="papers">
+    {% for piece in issues %}
+      <a class="paper" data-id="{{ piece.url | split: '/' | last | escape }}" data-slot="{{ forloop.index0 }}" href="{{ piece.url | escape }}"
+         aria-label="Read {{ piece.title | escape }} on {{ piece.publication | escape }}" {% if forloop.index > 3 %}hidden{% endif %}>
+        {% include newsstand/cover.html piece=piece %}
+      </a>
+    {% endfor %}
+  </div>
+  {% include landmarks.html %}
+</div>
+<div class="brief">
+  {% for piece in issues %}
+    <article {% unless forloop.first %}hidden{% endunless %}>
+      <p class="kind">{{ piece.publication | escape }} · {% include publication-date.html date=piece.date %}</p>
+      <h2>{{ piece.title | escape }}</h2>
+      <p class="summary">{{ piece.summary | escape }}</p>
+      <a class="go" href="{{ piece.url | escape }}">Read {{ piece.kind | downcase | escape }} {% include arrow.html turn=-45 %}</a>
+    </article>
+  {% endfor %}
+</div>
+<section class="index" aria-labelledby="catalog-title" id="archive">
+  <div class="section-head">
+    <h2 id="catalog-title">Archive</h2>
+    <a class="go" href="https://limitingfactors.substack.com/subscribe">Subscribe<span> to Limiting Factors</span> {% include arrow.html turn=-45 %}</a>
+  </div>
+  <ol class="writing-list">
+    {% for piece in archive %}
+      {% assign current = false %}
+      {% if piece.url == first_issue.url %}{% assign current = true %}{% endif %}
+      <li class="item{% if current %} current{% endif %}">
+        <div>
+          <p class="kind">{% include publication-date.html date=piece.date %}</p>
+          <h3><a href="{{ piece.url | escape }}">{{ piece.title | escape }}&nbsp;{% include arrow.html turn=-45 %}</a></h3>
+        </div>
+        <p class="summary">{{ piece.summary | escape }}</p>
+        <button type="button" class="action" aria-label="Show {{ piece.title | escape }} on the front page" aria-pressed="{{ current }}">
+          <span>{% if current %}On the front page{% else %}Show on front page{% endif %}</span>{% include arrow.html turn=-90 %}
+        </button>
+      </li>
+    {% endfor %}
+  </ol>
+  {% assign notes = site.posts | where_exp: 'post', "post.kind != 'site-note'" %}
+  {% if notes.size > 0 %}
+    <h2>Notes</h2>
+    {% for note in notes %}<p><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a> — {% include publication-date.html date=note.date %}</p>{% endfor %}
+  {% endif %}
+  {{ content }}
+</section>

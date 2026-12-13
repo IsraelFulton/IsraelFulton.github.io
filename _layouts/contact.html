@@ -1,0 +1,39 @@
+---
+layout: riverside
+---
+<h1>Contact</h1>
+  <div class="concourse directory">
+      <address class="panel" aria-label="Contact Israel Fulton">
+        <div class="board">
+          <div class="notice">
+            <div class="label"><span class="line"></span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" class="diamond"><path fill="currentColor" d="M6 0 11 6 6 12 1 6Z"/></svg><span>Email</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" class="diamond"><path fill="currentColor" d="M6 0 11 6 6 12 1 6Z"/></svg><span class="line"></span></div>
+            <div class="email-line">
+        <a class="email" href="mailto:{{ site.email | escape }}" aria-label="Email Israel Fulton at {{ site.email | escape }}">{{ site.email | escape }}</a>
+        <button type="button" aria-label="Copy email address" class="copy" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45">
+            <g class="sheets"><rect x="8" y="8" width="12.5" height="13.5" rx="1.5"/><path d="M15.5 5V4c0-.9-.7-1.5-1.5-1.5H4.5C3.7 2.5 3 3.1 3 4v10.5c0 .9.7 1.5 1.5 1.5H5"/></g>
+            <path class="check" d="m4 12 5.5 5.5L21 5.75"/>
+          </svg>
+          <span class="tip" aria-hidden="true">Copy email</span>
+        </button>
+        <span class="sr" role="status" aria-live="polite"></span>
+      </div>
+
+          </div>
+          <div class="rule" aria-hidden="true"></div>
+          <nav class="profiles" aria-label="Find me online">
+            {% for link in site.data.authors[site.author].links %}
+              {% unless link.url contains 'mailto:' %}
+                <a href="{{ link.url | escape }}">{{ link.label | escape }}{% include arrow.html turn=-45 %}</a>
+              {% endunless %}
+            {% endfor %}
+          </nav>
+        </div>
+      </address>
+    <div class="picture">
+      <div class="drawing">
+        <div class="street" role="img" aria-label="A public notice board hangs beside a tiled arch overlooking the river, a steel bridge and the city skyline."></div>
+        {% include landmarks.html %}
+      </div>
+    </div>
+  </div>

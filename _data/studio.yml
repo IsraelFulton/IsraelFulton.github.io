@@ -1,0 +1,16 @@
+matching-survey-responses:
+  title: "Matching survey responses"
+  category: "Data tool"
+  summary: "I built a way for after-school staff to match surveys across school years and review uncertain cases themselves."
+  description: "The tool compares survey records from two school years. Exact matches clear automatically. Staff check close matches."
+seatdata:
+  title: "When do ticket prices fall?"
+  category: "Empirical research"
+  summary: "An hourly price alert for a Ken Carson show led me to test how often waiting paid off at other concerts."
+  description: "Across 599 August concerts, the cheapest ticket fell 2.1% at the median from about two weeks out to 18–36 hours before the show. The middle 80% of changes ran from −40.0% to +42.9%."
+  brief: "Across 599 August concerts, the cheapest ticket fell 2.1% at the median from about two weeks out to 18–36 hours before the show. The middle 80% of changes ran from −40.0% to +42.9%."
+first-amendment:
+  title: "Campaign finance and influence"
+  category: "Election model"
+  summary: "I modeled how control over information could shift an election outcome even if voters’ underlying preferences stayed the same."
+  description: "The model considers how spending can influence which messages reach undecided voters."

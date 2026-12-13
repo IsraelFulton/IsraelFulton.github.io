@@ -1,0 +1,12 @@
+<div class="heading">
+  <h1 tabindex="-1" id="heading">{{ page.title | escape }}</h1>
+  <div class="controls">
+    <a class="jump" href="#{{ include.target }}"><span>{{ include.label }}</span>{% include arrow.html turn=90 %}</a>
+    <div class="pager" role="group" aria-label="{{ include.choose }}">
+      <button class="step" type="button" id="prev" aria-label="Previous {{ include.unit }}">{% include arrow.html turn=180 %}</button>
+      <span class="count"><span id="position">1</span><i aria-hidden="true">/</i><span class="sr"> of </span>{{ include.count }}</span>
+      <button class="step" type="button" id="next" aria-label="Next {{ include.unit }}">{% include arrow.html %}</button>
+    </div>
+  </div>
+</div>
+<div class="sr" role="status" id="readout" aria-live="polite" aria-atomic="true"></div>
