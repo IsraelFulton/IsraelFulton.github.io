@@ -1,0 +1,37 @@
+home:
+  - {"landmark": "arcade", "view": "Riverfront arches", "to": "about", "href": "/about/", "label": "About", "bounds": "--v0:48%;--v1:74%;--v2:16%;--v3:15%;--s0:46.5%;--s1:72.3%;--s2:21%;--s3:18%", "extra": false, "classes": ""}
+  - {"landmark": "arcade", "view": "Near arches", "to": "about", "href": "/about/", "label": "About", "bounds": "--v0:20.4%;--v1:76%;--v2:16.5%;--v3:14%;--s0:20.4%;--s1:74.7%;--s2:16.5%;--s3:17.4%", "extra": true, "classes": ""}
+  - {"landmark": "beam", "view": "Suspended beam", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:38.6%;--v1:34.5%;--v2:52.2%;--v3:29%;--s0:38.6%;--s1:33%;--s2:52.2%;--s3:32%;--outline:polygon(0 10%,9% 0,100% 49%,100% 100%,0 77%)", "extra": false, "classes": "cut"}
+  - {"landmark": "bridge", "view": "Left steel support", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:37.5%;--v1:57.3%;--v2:11.2%;--v3:36.6%", "extra": true, "classes": ""}
+  - {"landmark": "bridge", "view": "Right steel support", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:84.7%;--v1:64%;--v2:7.8%;--v3:25.2%", "extra": true, "classes": ""}
+  - {"landmark": "crane", "view": "Lifting hook", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:67%;--v1:8%;--v2:8.3%;--v3:33.5%", "extra": true, "classes": ""}
+  - {"landmark": "columns", "view": "White portico", "to": "writing", "href": "/writing/", "label": "Writing", "bounds": "--v0:23.6%;--v1:36%;--v2:14.5%;--v3:30.2%", "extra": false, "classes": ""}
+  - {"landmark": "bridge", "view": "Steel deck", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:34.6%;--v1:83%;--v2:65.4%;--v3:17%;--outline:polygon(0 70%,100% 0,100% 100%,0 100%)", "extra": true, "classes": "cut"}
+  - {"landmark": "bridge", "view": "Overhead steel", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:0%;--v1:0%;--v2:28.8%;--v3:33.6%;--outline:polygon(0 0,100% 0,51% 26%,44% 38%,27% 60%,8% 100%)", "extra": true, "classes": "cut"}
+about:
+  - {"landmark": "skyline", "view": "Downtown skyline", "to": "home", "href": "/", "label": "Home", "bounds": "--v0:62.4%;--v1:39%;--v2:16.5%;--v3:19.5%;--s0:63%;--s1:38%;--s2:17%;--s3:23%", "extra": false, "classes": ""}
+  - {"landmark": "arcade", "view": "Covered walk", "to": "about", "href": "#about-title", "label": "About me", "bounds": "--v0:23.5%;--v1:13%;--v2:18.5%;--v3:52%", "extra": false, "classes": ""}
+  - {"landmark": "bridge", "view": "Bridge and crane", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:81.2%;--v1:33.5%;--v2:14.6%;--v3:29.7%;--s0:83%;--s1:31.2%;--s2:17%;--s3:33%", "extra": false, "classes": ""}
+  - {"landmark": "desk", "view": "Drafting table", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:0%;--v1:54%;--v2:23.5%;--v3:46%;--s0:0%;--s1:54%;--s2:21%;--s3:46%", "extra": true, "classes": ""}
+  - {"landmark": "columns", "view": "White portico", "to": "writing", "href": "/writing/", "label": "Writing", "bounds": "--v0:47.1%;--v1:42%;--v2:8.1%;--v3:19%;--s0:46.3%;--s1:40.5%;--s2:10.3%;--s3:24%", "extra": false, "classes": ""}
+projects:
+  - {"landmark": "skyline", "view": "Downtown skyline", "to": "home", "href": "/", "label": "Home", "bounds": "--v0:76.2%;--v1:23.5%;--v2:13.25%;--v3:15.5%;--s0:76.4%;--s1:22%;--s2:13.1%;--s3:18%", "extra": false, "classes": ""}
+  - {"landmark": "skyline", "view": "Model skyline", "to": "home", "href": "/", "label": "Home", "bounds": "--v0:85%;--v1:49.4%;--v2:11.3%;--v3:14.8%;--s0:84%;--s1:47.5%;--s2:12%;--s3:16.8%", "extra": true, "classes": ""}
+  - {"landmark": "arcade", "view": "Tiled passage", "to": "about", "href": "/about/", "label": "About", "bounds": "--v0:60.2%;--v1:4.8%;--v2:14%;--v3:22.2%;--s0:60.2%;--s1:4%;--s2:14.2%;--s3:21%", "extra": false, "classes": ""}
+  - {"landmark": "bridge", "view": "River bridge and crane", "to": "projects", "href": "#index", "label": "Project index", "bounds": "--v0:89.7%;--v1:23%;--v2:10.3%;--v3:21%;--s0:89.8%;--s1:22.5%;--s2:10.2%;--s3:23.8%", "extra": false, "classes": ""}
+  - {"landmark": "bridge", "view": "Model bridge", "to": "projects", "href": "#index", "label": "Project index", "bounds": "--v0:84.8%;--v1:64.6%;--v2:15.2%;--v3:13.8%;--s0:84.15%;--s1:64.4%;--s2:15.85%;--s3:17%", "extra": true, "classes": ""}
+  - {"landmark": "columns", "view": "White portico across the river", "to": "writing", "href": "/writing/", "label": "Writing", "bounds": "--v0:65.8%;--v1:27.2%;--v2:7.6%;--v3:12.4%;--s0:64.6%;--s1:25.3%;--s2:10.3%;--s3:16.7%", "extra": false, "classes": ""}
+  - {"landmark": "columns", "view": "Model portico", "to": "writing", "href": "/writing/", "label": "Writing", "bounds": "--v0:75.6%;--v1:63.3%;--v2:9%;--v3:13%;--s0:73%;--s1:62.5%;--s2:11%;--s3:17%", "extra": true, "classes": ""}
+  - {"landmark": "crane", "view": "Model crane", "to": "projects", "href": "#index", "label": "Project index", "bounds": "--v0:96.45%;--v1:54.6%;--v2:3.55%;--v3:10.2%", "extra": true, "classes": ""}
+writing:
+  - {"landmark": "skyline", "view": "Downtown skyline", "to": "home", "href": "/", "label": "Home", "bounds": "--v0:9.8%;--v1:8.7%;--v2:8.8%;--v3:18%;--s0:10.1%;--s1:6.3%;--s2:8.65%;--s3:19%", "extra": false, "classes": ""}
+  - {"landmark": "arcade", "view": "Tiled arch", "to": "about", "href": "/about/", "label": "About", "bounds": "--v0:0%;--v1:14%;--v2:9.65%;--v3:31%;--s0:0%;--s1:12%;--s2:10%;--s3:33%", "extra": false, "classes": ""}
+  - {"landmark": "bridge", "view": "Red bridge", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:23.6%;--v1:26.7%;--v2:6.1%;--v3:17.7%;--s0:22.8%;--s1:25.7%;--s2:8%;--s3:20.2%", "extra": false, "classes": ""}
+  - {"landmark": "crane", "view": "High-rise construction", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:18.7%;--v1:6.2%;--v2:4.9%;--v3:20.4%;--s0:18.9%;--s1:5.6%;--s2:7.6%;--s3:19.45%", "extra": true, "classes": ""}
+  - {"landmark": "columns", "view": "White portico above the fountain", "to": "writing", "href": "#archive", "label": "Writing archive", "bounds": "--v0:10.1%;--v1:26.9%;--v2:12.5%;--v3:14.7%;--s0:10.1%;--s1:25.5%;--s2:12.55%;--s3:17.6%", "extra": false, "classes": ""}
+contact:
+  - {"landmark": "skyline", "view": "Downtown skyline", "to": "home", "href": "/", "label": "Home", "bounds": "--v0:71.85%;--v1:29.5%;--v2:11.5%;--v3:22.5%", "extra": false, "classes": ""}
+  - {"landmark": "arcade", "view": "Riverfront arches", "to": "about", "href": "/about/", "label": "About", "bounds": "--v0:64.9%;--v1:55.65%;--v2:12.1%;--v3:8.7%", "extra": false, "classes": ""}
+  - {"landmark": "arcade", "view": "Tiled arch", "to": "about", "href": "/about/", "label": "About", "bounds": "--v0:68%;--v1:2.7%;--v2:21.7%;--v3:11.5%", "extra": true, "classes": "high"}
+  - {"landmark": "bridge", "view": "Red bridge and crane", "to": "projects", "href": "/projects/", "label": "Projects", "bounds": "--v0:83.6%;--v1:37%;--v2:9.6%;--v3:22.5%", "extra": false, "classes": ""}
+  - {"landmark": "columns", "view": "White portico", "to": "writing", "href": "/writing/", "label": "Writing", "bounds": "--v0:64.2%;--v1:40.6%;--v2:7.6%;--v3:14.9%", "extra": false, "classes": ""}

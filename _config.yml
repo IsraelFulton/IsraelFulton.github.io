@@ -13,9 +13,8 @@ baseurl: ""
 url: "https://israelfulton.com"
 repository: IsraelFulton/IsraelFulton.github.io
 
-# Preserve the existing theme version and skin.
+# Keep the pinned SEO include. Page layouts and styles live here.
 remote_theme: "mmistakes/minimal-mistakes@4.24.0"
-minimal_mistakes_skin: "dark"
 author: IsraelFulton
 og_image: /assets/images/avatar.jpeg
 twitter:
@@ -51,24 +50,18 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
+      layout: article
       show_date: true
-      share: true
-      related: false
   - scope:
       path: ""
       type: pages
     values:
-      layout: single
-      author_profile: true
+      layout: article
   - scope:
       path: ""
       type: projects
     values:
       layout: project
-      author_profile: true
       show_date: false
       share: false
 

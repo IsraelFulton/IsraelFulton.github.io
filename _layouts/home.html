@@ -1,0 +1,21 @@
+---
+layout: riverside
+---
+<section class="lead" aria-label="Introduction">
+    <figure class="plate">
+      <img fetchpriority="high" width="1752" height="898" src="{{ '/assets/images/city/bridge.webp' | relative_url }}" alt="A Black ironworker uses a rope threaded through a steel beam to guide it toward two broad red uprights bolted to a matching girder above the river.">
+      {% include landmarks.html %}
+    </figure>
+    <div class="introduction">{{ content }}
+      <div class="profile"><img class="avatar" src="{{ '/assets/images/city/avatar.jpg' | relative_url }}" alt="Israel Fulton"><a class="section-link" href="{{ '/about/' | relative_url }}">More about me <svg class="arrow" width="17" height="14" viewBox="0 0 17 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M3 12 14 1 M4 1H14V11"/></svg></a><a href="{{ '/contact/' | relative_url }}" >Get in touch</a></div>
+    </div>
+  </section>
+  <section class="writing" aria-labelledby="writing"><div class="section-intro"><h2 id="writing">Selected writing</h2><a class="section-link" href="{{ '/writing/' | relative_url }}">All writing and research notes <svg class="arrow" width="17" height="14" viewBox="0 0 17 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M3 12 14 1 M4 1H14V11"/></svg></a><a class="section-link" href="https://limitingfactors.substack.com">Limiting Factors on Substack <svg class="arrow" width="17" height="14" viewBox="0 0 17 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M3 12 14 1 M4 1H14V11"/></svg></a></div>
+    {% include writing-list.html limit=2 %}
+  </section>
+  <section class="projects" aria-labelledby="projects"><div class="section-head"><h2 id="projects">Selected projects</h2><a class="section-link" href="{{ '/projects/' | relative_url }}">Explore the projects <svg class="arrow" width="17" height="14" viewBox="0 0 17 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M3 12 14 1 M4 1H14V11"/></svg></a></div><div class="project-grid">
+    {% assign selected = site.projects | where: "featured", true | sort: "order" %}
+    {% for project in selected %}
+      {% include project-card.html project=project %}
+    {% endfor %}
+  </div></section>

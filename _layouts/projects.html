@@ -1,0 +1,53 @@
+---
+layout: riverside
+---
+{% assign projects = site.projects | sort: 'order' %}
+{% include pager.html target="index" label="All projects" choose="Choose a project" unit="project" count=projects.size %}
+<div class="studio">
+  <img class="illustration" alt="Inside the riverside arcade, a model maker adjusts a miniature city beside a wooden drafting easel. The red bridge rises outside the window." width="1857" height="847" fetchpriority="high" src="{{ '/assets/images/city/studio.webp' | relative_url }}">
+  <div id="board">
+    {% for project in projects %}
+      {% assign sheet = site.data.studio[project.slug] %}
+      <a data-id="{{ project.slug | escape }}" class="print" href="{{ project.url | relative_url }}"
+         aria-label="{{ sheet.title | default: project.title | escape }} — {{ sheet.description | default: project.excerpt | strip_html | escape }} View project."
+         {% unless forloop.first %}hidden{% endunless %}>
+        {% if sheet %}
+          {% include studio/{{ project.slug }}.svg %}
+        {% else %}
+          <span class="plain-sheet">{{ project.title | escape }}</span>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+  {% include landmarks.html %}
+</div>
+<div class="brief">
+  {% for project in projects %}
+    {% assign sheet = site.data.studio[project.slug] %}
+    <article {% unless forloop.first %}hidden{% endunless %}>
+      <p class="kind">{{ sheet.category | default: project.category | escape }}</p>
+      <h2>{{ sheet.title | default: project.title | escape }}</h2>
+      <p class="summary">{{ sheet.brief | default: sheet.summary | default: project.summary | escape }}</p>
+      <a class="go" href="{{ project.url | relative_url }}">View project {% include arrow.html turn=-45 %}</a>
+    </article>
+  {% endfor %}
+</div>
+<section class="index" aria-labelledby="catalog-title" id="index">
+  <h2 id="catalog-title">Index</h2>
+  <ol>
+    {% for project in projects %}
+      {% assign sheet = site.data.studio[project.slug] %}
+      <li class="item project-card{% if forloop.first %} current{% endif %}">
+        <span class="number" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+        <div>
+          <p class="kind">{{ sheet.category | default: project.category | escape }}</p>
+          <h3><a href="{{ project.url | relative_url }}">{{ project.title | escape }}&nbsp;{% include arrow.html turn=-45 %}</a></h3>
+        </div>
+        <p class="summary">{{ sheet.summary | default: project.summary | escape }}</p>
+        <button type="button" class="action" aria-pressed="{{ forloop.first }}" aria-label="Show {{ sheet.title | default: project.title | escape }} on the easel">
+          <span>{% if forloop.first %}On the easel{% else %}Show on easel{% endif %}</span>{% include arrow.html turn=-90 %}
+        </button>
+      </li>
+    {% endfor %}
+  </ol>
+</section>

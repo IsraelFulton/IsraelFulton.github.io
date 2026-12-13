@@ -1,0 +1,33 @@
+{% assign issue = include.piece %}
+{% assign art = issue.engraving | default: 3 %}
+{% assign left = art | modulo: 2 | times: 887 | plus: 6 %}
+{% assign top = art | divided_by: 2 | times: 444 | plus: 6 %}
+{% assign pubdate = issue.date | date: "%B %-d, %Y" %}
+<svg viewBox="0 0 532 528" preserveAspectRatio="none" text-anchor="middle" aria-hidden="true">
+  <text x="266" y="67" font-size="67" class="masthead" lengthAdjust="spacingAndGlyphs" textLength="485">{{ issue.publication | escape }}</text>
+  <path d="M22 89H510" stroke="currentColor" stroke-width="3.6" fill="none"/>
+  <path d="M22 94H510" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <text x="23" y="119" font-size="23" font-style="italic" text-anchor="start">{{ site.name | escape }}</text>
+  <text x="509" y="119" font-size="22" text-anchor="end">{{ pubdate }}</text>
+  <path fill="#963f26" d="M266 101l6 9-6 9-6-9Z"/>
+  <path d="M22 129H510" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  {% include newsstand/headline.html lines=issue.lead title=issue.title x=266 y=177 width=484 height=82 size=41 %}
+  <svg x="22" y="229" width="488" height="233" viewBox="{{ left }} {{ top }} 875 431" overflow="hidden" preserveAspectRatio="none"><use href="#cuts"/></svg>
+  <rect x="22" y="229" width="488" height="233" stroke="currentColor" fill="none" stroke-width="1.3"/>
+  <g class="read">
+    <path d="M22 494H149M383 494H510" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    <text x="252" y="503" font-size="30" font-style="italic">Read {% if issue.kind == 'Essay' %}essay{% else %}post{% endif %}</text>
+    <path d="M336 500l16 -16m-15 0h15v15" stroke="currentColor" stroke-width="2.3" fill="none"/>
+  </g>
+</svg>
+<svg viewBox="0 0 400 500" preserveAspectRatio="none" text-anchor="middle" aria-hidden="true">
+  <text x="200" y="51" font-size="51" class="masthead" lengthAdjust="spacingAndGlyphs" textLength="361">{{ issue.publication | escape }}</text>
+  <path d="M18 70H382" stroke="currentColor" stroke-width="3.1" fill="none"/>
+  <path d="M18 75H382" stroke="currentColor" stroke-width="1.3" fill="none"/>
+  <text x="200" y="102" font-size="24">{{ pubdate }}</text>
+  <svg x="18" y="116" width="364" height="175" viewBox="{{ left }} {{ top }} 875 431" overflow="hidden" preserveAspectRatio="none"><use href="#cuts"/></svg>
+  <rect x="18" y="116" width="364" height="175" stroke="currentColor" fill="none" stroke-width="1.3"/>
+  {% include newsstand/headline.html lines=issue.small title=issue.title x=200 y=372 width=360 height=139 size=43 %}
+  <path d="M18 465H106M294 465H382" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <text x="200" y="475" font-size="28" font-style="italic">{{ site.name | escape }}</text>
+</svg>

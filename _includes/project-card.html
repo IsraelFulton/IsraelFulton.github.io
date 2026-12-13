@@ -1,7 +1,5 @@
-{% assign project = include.project %}
-<article class="project-card" aria-labelledby="project-{{ project.slug | slugify }}">
-  {% if project.category %}<p class="entry-meta">{{ project.category | escape }}</p>{% endif %}
-  <h3 id="project-{{ project.slug | slugify }}"><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h3>
-  <p>{{ project.summary | escape }}</p>
-  <p class="project-card__link"><a href="{{ project.url | relative_url }}">Read more<span class="visually-hidden">: {{ project.title | escape }}</span> <span aria-hidden="true">&rarr;</span></a></p>
-</article>
+<article class="project">
+      <p class="meta">{{ include.project.category | escape }}</p>
+      <h3><a href="{{ include.project.url | relative_url }}" >{{ include.project.title | escape }}</a></h3>
+      <p class="summary">{{ include.project.summary | escape }}</p>
+      <a class="more" href="{{ include.project.url | relative_url }}" aria-label="Read more: {{ include.project.title | escape }}">Read more <svg class="arrow" width="17" height="14" viewBox="0 0 17 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><path d="M1 7H16M10 1 16 7 10 13"/></svg></a></article>

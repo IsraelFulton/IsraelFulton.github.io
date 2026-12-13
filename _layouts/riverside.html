@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  {% include seo.html %}
+  {% include head/custom.html %}
+  <link rel="alternate" href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml" title="{{ site.title | escape }} Feed">
+  <link rel="stylesheet" href="{{ '/assets/css/riverside.css' | relative_url }}">
+  {% if page.scene %}
+    <link rel="stylesheet" href="{{ '/assets/css/landmarks.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/landmarks.js' | relative_url }}"></script>
+  {% endif %}
+  {% if page.scene == 'writing' %}
+    <link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}">
+  {% endif %}
+  {% assign style = page.scene | default: 'article' %}
+  <link rel="stylesheet" href="{{ '/assets/css/' | append: style | append: '.css' | relative_url }}">
+  {% unless page.scene == 'contact' %}
+    <link rel="stylesheet" href="{{ '/assets/css/footer.css' | relative_url }}">
+  {% endunless %}
+  {% if page.scene == 'projects' or page.scene == 'writing' or page.scene == 'contact' %}
+    <script defer src="{{ '/assets/js/' | append: page.scene | append: '.js' | relative_url }}"></script>
+    <noscript><style>.pager,.action{display:none!important}</style></noscript>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  {% include masthead-city.html %}
+  <main id="content" class="frame">
+    {{ content }}
+  </main>
+  {% if page.scene == 'contact' %}
+    {% include contact-footer.html %}
+  {% else %}
+    {% include footer.html %}
+  {% endif %}
+</body>
+</html>

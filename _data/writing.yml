@@ -6,15 +6,34 @@
   publication: Limiting Factors
   kind: Essay
   summary: "How sanctions draw on economic networks, and how adaptation can erode their future leverage."
+  engraving: 0
+  lead: "Sanctions Are Not Economic Bombs.|They Are Network Weapons"
+  small: "Sanctions Are Not|Economic Bombs.|They Are Network|Weapons"
 - title: "Campaign Finance Is Securities Fraud Without the Consequences"
   url: https://limitingfactors.substack.com/p/campaign-finance-is-securities-fraud
   date: 2026-04-27
   publication: Limiting Factors
   kind: Essay
   summary: "A comparison of disclosure and information asymmetry in securities markets and electoral politics."
+  engraving: 1
+  lead: "Campaign Finance Is Securities|Fraud Without the Consequences"
+  small: "Campaign Finance|Is Securities Fraud|Without the|Consequences"
 - title: "Beauty is National Security"
   url: https://limitingfactors.substack.com/p/beauty-is-national-security
   date: 2025-10-01
   publication: Limiting Factors
   kind: Essay
   summary: "An argument connecting the quality of public spaces with civic trust, resilience, and national security."
+  engraving: 2
+  lead: "Beauty is|National Security"
+  small: "Beauty is|National Security"
+  front_page: true
+- title: "Welcome to Limiting Factors!"
+  url: https://limitingfactors.substack.com/p/welcome-to-limiting-factors
+  date: 2025-06-14
+  publication: Limiting Factors
+  kind: Introduction
+  summary: "What the limits of ecosystems, economies, and algorithms can teach us about our own thinking."
+  engraving: 3
+  lead: "Welcome to|Limiting Factors!"
+  small: "Welcome to|Limiting Factors!"

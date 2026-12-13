@@ -1,0 +1,18 @@
+{% comment %}Honor optional editorial line breaks, scaling to the longest line and available height.{% endcomment %}
+{% assign headline = include.lines | default: include.title %}
+{% assign full_title = headline | replace: '|', ' ' %}
+{% if full_title != include.title %}{% assign headline = include.title %}{% endif %}
+{% assign lines = headline | split: '|' %}
+{% assign longest = 1 %}
+{% for line in lines %}
+  {% assign longest = line.size | at_least: longest %}
+{% endfor %}
+{% assign max_width = include.width | times: 2.28 | divided_by: longest %}
+{% assign size = include.height | times: 1.0 | divided_by: lines.size | at_most: include.size | at_most: max_width %}
+{% assign center = lines.size | minus: 1 | divided_by: 2.0 %}
+{% assign threshold = include.width | times: 0.88 %}
+{% for line in lines %}
+  {% assign offset = forloop.index0 | minus: center | times: 1.03 | plus: 0.31 | times: size | plus: include.y %}
+  {% assign length = line.size | times: size | times: 0.47 %}
+  <text x="{{ include.x }}" y="{{ offset | round: 2 }}" font-size="{{ size | round: 2 }}" class="headline"{% if length > threshold %} textLength="{{ include.width }}" lengthAdjust="spacingAndGlyphs"{% endif %}>{{ line | escape }}</text>
+{% endfor %}

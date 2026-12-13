@@ -1,4 +1,6 @@
 ---
+layout: about
+scene: about
 title: "About"
 permalink: /about/
 excerpt: "Israel Fulton is an analyst at Analysis Group and a WashU economics graduate with interests in economics, artificial intelligence, and institutions."

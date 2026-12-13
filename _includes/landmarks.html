@@ -1,0 +1,9 @@
+{% for area in site.data.landmarks[page.scene] %}
+  <a class="portal landmark{% if area.classes != '' %} {{ area.classes }}{% endif %}"
+     href="{% if area.to == page.scene %}{{ area.href }}{% else %}{{ area.href | relative_url }}{% endif %}"
+     data-landmark="{{ area.landmark }}" data-view="{{ area.view | escape }}" data-to="{{ area.to }}"
+     aria-label="{{ area.label | escape }}, {{ area.view | downcase | escape }}"
+     {% if area.extra %}tabindex="-1"{% endif %} style="{{ area.bounds }}">
+    <span>{{ area.label | escape }} {% if area.to == page.scene %}{% include arrow.html turn=90 %}{% else %}{% include arrow.html %}{% endif %}</span>
+  </a>
+{% endfor %}
