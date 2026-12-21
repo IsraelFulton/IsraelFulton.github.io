@@ -197,6 +197,13 @@ seatdata_figures = seatdata_doc.css("figure")
 errors << "projects/seatdata/index.html: every figure needs a non-empty figcaption" unless seatdata_figures.any? && seatdata_figures.all? { |fig| !fig.at_css("figcaption")&.text.to_s.strip.empty? }
 errors << "projects/seatdata/index.html: missing summary findings table" unless seatdata_doc.css("table tbody tr").size >= 4
 
+essays = YAML.safe_load_file("_data/writing.yml", permitted_classes: [Date]).select { |piece| piece["kind"] == "Essay" }
+latest_date = essays.map { |piece| piece.fetch("date") }.max
+lead_url = pages.fetch(root + "writing/index.html").at_css('.paper[data-slot="0"]')&.[]("href")
+unless essays.empty? || essays.any? { |piece| piece["date"] == latest_date && piece["url"] == lead_url }
+  errors << "Writing must open with the most recent essay"
+end
+
 # Every illustrated choice should have an equivalent, ordinary link in the index.
 { "projects" => ".print", "writing" => ".paper" }.each do |section, selector|
   doc = pages.fetch(root + "#{section}/index.html")
