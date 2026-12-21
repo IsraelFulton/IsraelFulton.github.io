@@ -49,6 +49,6 @@ The SeatData and First Amendment pages describe verified research. Keep authorin
 
 Add a verified public link, exact title, publication date, publication name, kind, and concise description to `_data/writing.yml`. The same entries supply the homepage and Writing page. Keep preferred entries first; the homepage shows the first two. Other publications can use the same format.
 
-To choose the lead paper independently of archive order, mark one piece with `front_page: true`. Optional `lead` and `small` fields specify headline line breaks with a vertical bar. `engraving` selects an illustration from the four panels in reading order, numbered 0 through 3. The archive, paper links and summaries use the same entries.
+The newsstand opens with the most recent `kind: Essay` by publication date. The other papers follow archive order. Optional `lead` and `small` fields specify headline line breaks with a vertical bar. `engraving` selects an illustration from the four panels in reading order, numbered 0 through 3. The archive, paper links and summaries use the same entries.
 
 For a local essay or research note, add a Markdown post in `_posts/` with a title, date, excerpt, and optional `kind: research-note`. The Notes section appears only when an entry exists. Use `kind: site-note` for housekeeping posts to keep them out of the selected work.

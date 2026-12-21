@@ -2,13 +2,11 @@
 layout: riverside
 ---
 {% assign archive = site.data.writing %}
-{% assign featured = archive | where: 'front_page', true %}
-{% assign others = archive | where_exp: 'piece', 'piece.front_page != true' %}
-{% assign issues = featured | concat: others %}
-{% assign first_issue = issues | first %}
+{% assign first_issue = archive | where: 'kind', 'Essay' | sort: 'date' | last | default: archive.first %}
+{% assign issues = archive | where_exp: 'piece', 'piece.url != first_issue.url' | unshift: first_issue %}
 {% include pager.html target="archive" label="Archive" choose="Choose the front page" unit="front page" count=issues.size %}
 <div class="studio stand" role="group" aria-label="Limiting Factors newsstand">
-  <img class="illustration" width="1859" height="846" fetchpriority="high" alt="Under a striped awning, a man in a cream shirt sorts newspapers. Across the square, the fountain on the front page stands beneath a high-rise where a crane is lifting a steel beam." src="{{ '/assets/images/city/square.webp' | relative_url }}">
+  <img class="illustration" width="1859" height="846" fetchpriority="high" alt="Under a striped awning, a man in a cream shirt sorts newspapers. Across the square, a fountain stands beneath a high-rise where a crane is lifting a steel beam." src="{{ '/assets/images/city/square.webp' | relative_url }}">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><image id="cuts" width="1774" height="887" href="{{ '/assets/images/city/engravings.webp' | relative_url }}"/></defs></svg>
   <div id="papers">
     {% for piece in issues %}
