@@ -1,7 +1,6 @@
 ---
 title: "How getting a deal on Ken Carson tickets led me to study nearly 1,000 concerts"
 slug: seatdata
-classes: full-width-title
 category: "Empirical research"
 date: 2026-10-27
 last_modified_at: 2026-11-25

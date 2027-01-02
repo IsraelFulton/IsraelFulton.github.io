@@ -25,3 +25,21 @@ a:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
 
 p {margin:0}
 [hidden] {display:none!important}
+
+@media(max-width:1024px) {
+ .utility {gap:16px}
+ .identity {gap:13px}
+ :where(.identity) .location {padding-left:12px}
+}
+@media(max-width:760px) {
+ .frame {width:90%}
+ .utility {flex-wrap:wrap;gap:0;justify-content:space-between;padding:12px 0}
+ .identity {width:100%;gap:10px;justify-content:space-between}
+ .brand {gap:10px}.name {font-size:24px}
+ .location {font-size:15px;border:0;margin:0;padding:0}
+ .toplinks {order:3;justify-content:space-between;width:100%;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:17px}
+ .toplinks [aria-current] {text-underline-offset:.35em}
+}
+@media(max-width:365px) {
+ .brand {gap:8px}.name {font-size:22px}.location {font-size:13px}
+}

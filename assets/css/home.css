@@ -37,8 +37,6 @@ h3 {font-size:clamp(25px,2.2vw,36px);line-height:1.08;letter-spacing:-.028em;mar
  .essay:first-of-type {border:0;padding-left:0}.summary {font-size:17px}
 }
 @media(max-width:760px) {
- .frame {width:90%}.utility {flex-wrap:wrap;gap:0;justify-content:space-between;padding:12px 0}.location {font-size:15px}
- .toplinks {order:3;justify-content:space-between;width:100%;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:17px}
  .mast {display:block;padding:18px 0 16px}.mast h1 {font-size:clamp(57px,11vw,84px)}.deck {font-size:clamp(19px,3.8vw,24px);margin-top:8px}
  .lead {grid-template-columns:1fr;gap:20px;padding:18px 0 24px}.intro {font-size:23px}.support {font-size:18px;margin:12px 0 15px}.avatar {width:36px;height:36px}
  .project-grid {grid-template-columns:1fr;gap:20px}.project + .project {border-top:1px solid var(--line);padding-top:20px}

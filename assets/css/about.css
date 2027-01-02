@@ -23,19 +23,9 @@ h1 {font:400 clamp(62px,5.5vw,89px)/1 var(--display);letter-spacing:-.052em;marg
 .bio p:last-child a {color:var(--accent)}
 
 @media(min-width:761px) and (max-width:980px) {
- .utility {gap:16px}
- .identity {gap:13px}
- .location {padding-left:12px}
  .biography {width:94%;grid-template-columns:26fr 65fr;column-gap:44px}
 }
 @media(max-width:760px) {
- .frame {width:90%}
- .utility {flex-wrap:wrap;gap:0;justify-content:space-between;padding:12px 0}
- .identity {width:100%;gap:10px;justify-content:space-between}
- .brand {gap:10px}.name {font-size:24px}
- .location {font-size:15px;border:0;margin:0;padding:0}
- .toplinks {order:3;justify-content:space-between;width:100%;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:17px}
- .toplinks [aria-current] {text-underline-offset:.35em}
  .biography {width:min(100%,580px);margin:30px auto 48px;grid-template-columns:1fr auto;row-gap:20px;column-gap:16px;align-items:center}
  .profile {grid-column:2;grid-row:1;margin:0;width:clamp(76px,20vw,110px)}
  .profile figcaption {display:none}
@@ -52,7 +42,6 @@ h1 {font:400 clamp(62px,5.5vw,89px)/1 var(--display);letter-spacing:-.052em;marg
  .biography {margin-top:24px;row-gap:17px}
 }
 @media(max-width:365px) {
- .brand {gap:8px}.name {font-size:22px}.location {font-size:13px}
  .profile {width:68px}
 }
 

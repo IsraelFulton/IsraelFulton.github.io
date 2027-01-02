@@ -52,8 +52,6 @@ h1 {font-size:clamp(60px,5.45vw,88px);letter-spacing:-.056em;line-height:.96}
  #prev {--nudge:-3px}
 }
 @media(max-width:1024px) {
- .identity {gap:13px}.location {padding-left:12px}
- .utility {gap:16px}
  .item {grid-template-columns:43px minmax(0,1fr) minmax(0,1.12fr) auto;gap:17px}
  .item .number {gap:9px}.action {font-size:16px}
 }
@@ -73,13 +71,6 @@ h1 {font-size:clamp(60px,5.45vw,88px);letter-spacing:-.056em;line-height:.96}
 @media(max-width:760px) {
  .detail {display:none}
  .mini {display:inline}
- .frame {width:90%}
- .utility {flex-wrap:wrap;gap:0;justify-content:space-between;padding:12px 0}
- .identity {width:100%;gap:10px;justify-content:space-between}
- .brand {gap:10px}.name {font-size:24px}
- .location {font-size:15px;border:0;margin:0;padding:0}
- .toplinks {order:3;justify-content:space-between;width:100%;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:17px}
- .toplinks [aria-current] {text-underline-offset:.35em}
  .heading {padding:19px 0 16px;align-items:center}
  h1 {font-size:clamp(45px,9.2vw,57px)}
  .controls{gap:9px}.pager {gap:2px;padding-left:9px}.count {font-size:18px;min-width:47px}
@@ -104,8 +95,6 @@ h1 {font-size:clamp(60px,5.45vw,88px);letter-spacing:-.056em;line-height:.96}
  .heading {gap:4px}
 }
 @media(max-width:365px){
- .brand {gap:8px}.name {font-size:22px}.location {font-size:13px}
-
  h1{font-size:41px}
 }
 

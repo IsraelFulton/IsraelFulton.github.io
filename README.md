@@ -1,6 +1,6 @@
 # IsraelFulton.github.io
 
-Personal homepage at **https://israelfulton.com**, built with Jekyll and GitHub Pages. The illustrated city uses custom layouts, styles and scripts. Minimal Mistakes **4.24.0** supplies the SEO include.
+Personal homepage at **https://israelfulton.com**, built with Jekyll and GitHub Pages using custom layouts, styles, and scripts.
 
 ## Local build and review
 
@@ -13,7 +13,7 @@ bundle exec ruby script/check-site.rb
 bundle exec jekyll serve
 ```
 
-The remote theme requires internet access during the build. `Gemfile` targets GitHub Pages 232, matching its supported Jekyll 3.10 dependency set. Build dependencies are documented at https://pages.github.com/versions/.
+`Gemfile` targets GitHub Pages 232, matching its supported Jekyll 3.10 dependency set. Build dependencies are documented at https://pages.github.com/versions/.
 
 The check script inspects generated HTML for broken local links and fragments, missing assets, metadata, heading structure, contact consistency, preserved routes, and accidental publication of authoring files. External services may block automated requests; review those links separately.
 

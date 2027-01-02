@@ -13,8 +13,7 @@ baseurl: ""
 url: "https://israelfulton.com"
 repository: IsraelFulton/IsraelFulton.github.io
 
-# Keep the pinned SEO include. Page layouts and styles live here.
-remote_theme: "mmistakes/minimal-mistakes@4.24.0"
+# Site author, social metadata, and default Open Graph image.
 author: IsraelFulton
 og_image: /assets/images/avatar.jpeg
 twitter:
@@ -28,12 +27,7 @@ social:
     - https://github.com/IsraelFulton
     - https://limitingfactors.substack.com
 
-words_per_minute: 200
 plugins:
-  - jekyll-remote-theme
-  - jekyll-feed
-  - jekyll-include-cache
-  - jekyll-seo-tag
   - jekyll-sitemap
 
 # Treat the existing standalone pages as pages, without synthetic post dates.
@@ -63,7 +57,6 @@ defaults:
     values:
       layout: project
       show_date: false
-      share: false
 
 # Keep existing post URLs, including /meta/hello-world/.
 permalink: /:categories/:title/

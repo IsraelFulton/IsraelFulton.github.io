@@ -75,17 +75,9 @@ end
 %w[index.html about/index.html projects/index.html writing/index.html contact/index.html].each do |path|
   doc = pages[root + path]
   errors << "#{path}: standalone page has a synthetic article date" if doc&.at_css("meta[property='article:published_time']")
-  errors << "#{path}: unexpected post pagination" if doc&.at_css("nav.pagination")
-end
-# Editorial requirements apply through shared templates on every page.
-pages.each do |file, doc|
-  label = file.relative_path_from(root)
-  errors << "#{label}: repeated navigation tagline" if doc.at_css(".site-subtitle")
-  errors << "#{label}: repeated sidebar tagline" if doc.at_css(".author__bio")
 end
 %w[projects/seatdata/index.html projects/first-amendment/index.html].each do |path|
   doc = pages[root + path]
-  errors << "#{path}: visible project timestamp" if doc&.at_css(".page__date")
   errors << "#{path}: public drafting scaffolding" if doc&.text&.match?(/Draft for review|Draft placeholder|what .*should.*be added/i)
 end
 post = pages[root + "meta/hello-world/index.html"]
