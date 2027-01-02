@@ -1,0 +1,15 @@
+<dialog class="chart-viewer" aria-labelledby="chart-title" aria-describedby="chart-caption">
+  <div class="chart-bar">
+    <h2 id="chart-title"></h2>
+    <button type="button" data-step="-1" aria-label="Zoom out" title="Zoom out (−)">−</button>
+    <output aria-label="Zoom level"></output>
+    <button type="button" data-step="1" aria-label="Zoom in" title="Zoom in (+)">+</button>
+    <button type="button" data-step="0" aria-label="Fit whole chart" title="Fit whole chart (0)">Fit</button>
+    <button type="button" class="chart-close" aria-label="Close chart" title="Close (Esc)" autofocus>
+      <span>Close</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" stroke="currentColor" stroke-width="1.5"><path d="M3 3l14 14M3 17 17 3"/></svg>
+    </button>
+  </div>
+  <div class="chart-window" role="region" aria-label="Chart. Use the arrow keys to pan when enlarged." tabindex="0"></div>
+  <div class="chart-pan" aria-hidden="true"><span></span></div>
+  <p id="chart-caption"></p>
+</dialog>

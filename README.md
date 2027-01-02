@@ -35,6 +35,10 @@ Build and preview the proposed branch before merging. The existing GitHub Pages 
 - `assets/css/` contains the shared and page-specific styles. The illustrations in `assets/images/city/` use the same framing as the links in `_data/landmarks.yml`. The latter stores each link’s destination and percentage coordinates for desktop and mobile.
 - To verify the interactions, open a project from the easel and follow “All projects” back to that sheet. Cycle the newsstand, choose a different piece from the archive, and check that the front page changes. Test the landmarks with keyboard and touch.
 
+### Reading the ticket study charts
+
+The ticket study opts into the native chart dialog with `chart_viewer: true`. Each figure keeps a full-size image link, dimensions, alternative text and a caption. Check zoom with + and −, fit with 0, and close with Escape. The article should retain its position and return focus to the original chart. With JavaScript off, the image links should still work.
+
 ### Motion on the easel and newsstand
 
 The page scripts update the selection, URL and screen-reader message before sending a `sheetchange` event. Only Projects and Writing load `assets/js/pager-motion.js`. It skips the local Motion mini import for reduced motion and Data Saver. Without the module, selections change immediately.

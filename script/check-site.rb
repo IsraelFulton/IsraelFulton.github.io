@@ -187,6 +187,13 @@ end
 seatdata_doc = pages.fetch(root + "projects/seatdata/index.html")
 seatdata_figures = seatdata_doc.css("figure")
 errors << "projects/seatdata/index.html: every figure needs a non-empty figcaption" unless seatdata_figures.any? && seatdata_figures.all? { |fig| !fig.at_css("figcaption")&.text.to_s.strip.empty? }
+errors << "Ticket study needs the chart viewer" unless seatdata_doc.at_css("dialog.chart-viewer")
+seatdata_figures.each_with_index do |fig, i|
+  img = fig.at_css("a[href] > img")
+  unless img && img.parent["href"] == img["src"] && img["width"].to_i.positive? && img["height"].to_i.positive? && !img["alt"].to_s.strip.empty?
+    errors << "Ticket study figure #{i + 1} needs a full-size image link, dimensions and alternative text"
+  end
+end
 errors << "projects/seatdata/index.html: missing summary findings table" unless seatdata_doc.css("table tbody tr").size >= 4
 
 essays = YAML.safe_load_file("_data/writing.yml", permitted_classes: [Date]).select { |piece| piece["kind"] == "Essay" }

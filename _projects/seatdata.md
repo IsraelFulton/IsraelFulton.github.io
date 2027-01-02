@@ -4,6 +4,7 @@ slug: seatdata
 category: "Empirical research"
 date: 2026-10-27
 last_modified_at: 2026-11-25
+chart_viewer: true
 header:
   og_image: /assets/images/social/seatdata.png
   og_image_alt: "How getting a deal on Ken Carson tickets led me to study nearly 1,000 concerts, by Israel Fulton."
@@ -24,7 +25,7 @@ After the concert, I wanted to see whether this pattern held across other shows.
 
 Between 18 and 36 hours before showtime, the cheapest listed ticket had fallen by a median of just 2.1% across 599 concerts with prices available in both periods. But the middle 80% of concerts saw price changes ranging from a 40.0% decline to a 42.9% increase. At some shows, waiting could have saved me a considerable amount; at others, it could have cost me considerably more.
 
-<figure>
+<figure id="figure-1">
   <a href="{{ '/assets/images/seatdata/figure-1-ticket-price-changes.png' | relative_url }}"><img src="{{ '/assets/images/seatdata/figure-1-ticket-price-changes.png' | relative_url }}" alt="Across 599 August concerts, the cheapest ticket fell 2.1% at the median. The middle 80% ranged from a 40.0% drop to a 42.9% rise. At 13 shows the price more than tripled." width="2850" height="1605" loading="lazy"></a>
   <figcaption>Figure 1. Cheapest-ticket price changes between ~2 weeks and 18–36 hours before showtime across 599 August 2026 concerts (median: &minus;2.1%; middle 80%: &minus;40.0% to +42.9%; 13 shows more than tripled).</figcaption>
 </figure>
@@ -39,7 +40,7 @@ Across 574 August concerts, the model correctly ranked a concert whose cheapest 
 
 The model performed considerably worse in July, scoring just 57.6% on the same measure. Across the two samples, inventory levels and the time between price updates differed, but I am unsure whether those differences explained the decline in performance.
 
-<figure>
+<figure id="figure-2">
   <a href="{{ '/assets/images/seatdata/figure-2-model-performance.png' | relative_url }}"><img src="{{ '/assets/images/seatdata/figure-2-model-performance.png' | relative_url }}" alt="The model ranked 66.4% of concert pairs correctly in August (95% confidence interval 61.2–71.4%) and 57.6% in July (51.0–64.2%). Chance was 50% and the target was 60%." width="2850" height="1425" loading="lazy"></a>
   <figcaption>Figure 2. Out-of-sample ranking accuracy for predicting &gt;10% price increases: 66.4% in August (95% CI: 61.2–71.4%, n = 574) vs. 57.6% in July (95% CI: 51.0–64.2%, n = 360); random chance is 50%.</figcaption>
 </figure>
@@ -52,7 +53,7 @@ I examined 364 August concerts that shared neither an artist nor a tour with the
 
 At 107 concerts, prices changed between consecutive observations more than half the time. Of these concerts, 68% subsequently experienced a price increase or decrease greater than 10%. By contrast, at 194 concerts, prices had changed no more than a quarter of the time. Only 28% of these concerts subsequently experienced a change of that magnitude.
 
-<figure>
+<figure id="figure-3">
   <a href="{{ '/assets/images/seatdata/figure-3-historical-price-activity.png' | relative_url }}"><img src="{{ '/assets/images/seatdata/figure-3-historical-price-activity.png' | relative_url }}" alt="The share of concerts with a later price move over 10% rose with earlier price activity. It was 27.8% when at most a quarter of quotes changed, 63.5% when over a quarter to half changed, and 68.2% when over half changed." width="2850" height="1560" loading="lazy"></a>
   <figcaption>Figure 3. Share of August concerts (n = 364) experiencing a later &gt;10% price move by prior quote-change frequency: 27.8% (&le;25% changed), 63.5% (25–50%), and 68.2% (&gt;50%).</figcaption>
 </figure>
@@ -61,7 +62,7 @@ At 107 concerts, prices changed between consecutive observations more than half 
 
 Suppose a buyer finds a ticket one week before a show and decides to wait. Among concerts with prices available at both points, the cheapest ticket was more than 10% cheaper by the final observation at 32% of July shows and 33% of August shows. However, the ticket was more than 10% more expensive at 27% and 28% of shows, respectively. I tested several rules for deciding when to buy—none consistently outperformed both buying a week early and waiting until the final observation.
 
-<figure>
+<figure id="figure-4">
   <a href="{{ '/assets/images/seatdata/figure-4-benefits-and-risks-of-waiting.png' | relative_url }}"><img src="{{ '/assets/images/seatdata/figure-4-benefits-and-risks-of-waiting.png' | relative_url }}" alt="Among 536 July shows, waiting saved over 10% at 32.1% of shows, kept prices within 10% at 40.5%, and cost over 10% more at 27.4%. Among 575 August shows the shares were 33.0%, 39.1%, and 27.8%." width="2850" height="1365" loading="lazy"></a>
   <figcaption>Figure 4. Outcome of waiting from one week out to final observation: &gt;10% cheaper at 32.1% of July shows (n = 536) and 33.0% of August shows (n = 575); &gt;10% more expensive at 27.4% and 27.8%.</figcaption>
 </figure>
