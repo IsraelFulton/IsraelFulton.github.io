@@ -115,10 +115,19 @@ profile = schemas.call("about/index.html").find { |item| item["@type"] == "Profi
 person = profile && profile["mainEntity"]
 errors << "About needs a matching ProfilePage identity" unless profile && profile["url"] == config.fetch("url") + "/about/" && person && person["@type"] == "Person" && person["name"] == author.fetch("name") && person["sameAs"] == config.fetch("social").fetch("links")
 
-# Shared links must use the project's raster card, with matching accessible
+# Shared links must use each page's raster card, with matching accessible
 # metadata and actual file dimensions rather than a missing or portrait asset.
-%w[seatdata first-amendment].each do |slug|
-  doc = pages.fetch(root + "projects/#{slug}/index.html")
+{
+  "index.html" => "home",
+  "about/index.html" => "about",
+  "projects/index.html" => "projects",
+  "writing/index.html" => "writing",
+  "contact/index.html" => "contact",
+  "projects/seatdata/index.html" => "seatdata",
+  "projects/first-amendment/index.html" => "first-amendment",
+  "projects/matching-survey-responses/index.html" => "matching-survey-responses"
+}.each do |page_path, slug|
+  doc = pages.fetch(root + page_path)
   expected_image = config.fetch("url") + "/assets/images/social/#{slug}.png"
   errors << "#{slug}: incorrect social image" unless doc.css("meta[property='og:image']").size == 1 && doc.at_css("meta[property='og:image']")["content"] == expected_image && doc.at_css("meta[name='twitter:image']")["content"] == expected_image
   errors << "#{slug}: missing large-image card" unless doc.at_css("meta[name='twitter:card']")["content"] == "summary_large_image"

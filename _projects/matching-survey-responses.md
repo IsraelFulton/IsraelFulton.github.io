@@ -3,6 +3,11 @@ title: "Matching survey responses across school years"
 slug: matching-survey-responses
 category: "Pro bono project"
 date: 2026-11-23
+header:
+  og_image: /assets/images/social/matching-survey-responses.png
+  og_image_alt: "Matching survey responses across school years, a pro bono project by Israel Fulton."
+  og_image_width: 1200
+  og_image_height: 630
 featured: true
 order: 0
 excerpt: "I helped a nonprofit after-school program match survey responses across school years and gave staff a way to review uncertain matches in Google Sheets."

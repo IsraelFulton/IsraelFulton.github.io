@@ -3,6 +3,11 @@ layout: about
 scene: about
 title: "About"
 permalink: /about/
+header:
+  og_image: /assets/images/social/about.png
+  og_image_alt: "About Israel Fulton — Economic consultant in Washington, D.C."
+  og_image_width: 1200
+  og_image_height: 630
 excerpt: "Israel Fulton is an analyst at Analysis Group and a WashU economics graduate with interests in economics, artificial intelligence, and institutions."
 ---
 

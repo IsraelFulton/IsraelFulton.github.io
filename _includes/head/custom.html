@@ -1,11 +1,13 @@
 <meta name="theme-color" content="#fbf7ee">
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ '/llms.txt' | relative_url }}">
-{% assign social_image_alt = page.header.og_image_alt | default: 'Portrait of Israel Fulton' %}
+{% assign social_image_alt = page.header.og_image_alt | default: site.og_image_alt | default: site.title %}
 <meta property="og:image:alt" content="{{ social_image_alt | escape }}">
 <meta name="twitter:image:alt" content="{{ social_image_alt | escape }}">
-{% if page.header.og_image_width and page.header.og_image_height %}
-<meta property="og:image:width" content="{{ page.header.og_image_width }}">
-<meta property="og:image:height" content="{{ page.header.og_image_height }}">
+{% assign social_image_width = page.header.og_image_width | default: site.og_image_width %}
+{% assign social_image_height = page.header.og_image_height | default: site.og_image_height %}
+{% if social_image_width and social_image_height %}
+<meta property="og:image:width" content="{{ social_image_width }}">
+<meta property="og:image:height" content="{{ social_image_height }}">
 {% endif %}
 
 {% if page.robots %}

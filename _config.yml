@@ -15,7 +15,10 @@ repository: IsraelFulton/IsraelFulton.github.io
 
 # Site author, social metadata, and default Open Graph image.
 author: IsraelFulton
-og_image: /assets/images/avatar.jpeg
+og_image: /assets/images/social/home.png
+og_image_alt: "Israel Fulton — Economics, institutions, and technology."
+og_image_width: 1200
+og_image_height: 630
 twitter:
   username: IsraelJFulton
 social:
