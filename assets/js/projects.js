@@ -12,11 +12,11 @@
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const indexFromURL=()=>prints.findIndex(p=>p.dataset.id===new URL(location.href).searchParams.get('project'));
   function show(index,save,announce=true) {
+    const previous=active;
     active=(index+n)%n;
     prints.forEach((node,i)=>{
       const here=active===i;
       node.hidden=!here;
-      node.classList.toggle('reveal',here&&announce);
       sheets[i].hidden=!here;
       catalog[i].classList.toggle('current',here);
       const choose=catalog[i].querySelector('.action');
@@ -30,6 +30,7 @@
       url.searchParams.set('project',prints[active].dataset.id);
       url.hash='';
       try{history.replaceState(null,'',url)}catch{}
+      if(active!==previous)prints[active].dispatchEvent(new Event('sheetchange',{bubbles:true}));
     }
   }
   const init=indexFromURL();

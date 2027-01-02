@@ -279,28 +279,28 @@
 </g>
 </g>
 <text x="136" y="216" font-size="26" stroke="none" fill="#193953" text-anchor="middle">Election spending</text>
-<path d="M247 100H349" stroke="#933c24" stroke-width="2.5" fill="none" />
+<path data-trace="0" pathLength="1" d="M247 100H349" stroke="#933c24" stroke-width="2.5" fill="none" />
 <g transform="translate(357 100) ">
-<path d="M-13 -6L1 0 -13 6 -10 0Z" stroke="#933c24" stroke-width="1" fill="#933c24" />
+<path data-tip="3" d="M-13 -6L1 0 -13 6 -10 0Z" stroke="#933c24" stroke-width="1" fill="#933c24" />
 </g>
 <g transform="translate(455 31) ">
 <circle cx="0" cy="0" r="8" fill="#933c24" stroke="#933c24" stroke-width="2"/>
-<path d="M-19.25 -17Q-35 0 -19.25 17 M19.25 -17Q35 0 19.25 17" stroke="#933c24" stroke-width="2.6" fill="none" />
-<path d="M-30.03 -26.520000000000003Q-54.599999999999994 0 -30.03 26.520000000000003 M30.03 -26.520000000000003Q54.599999999999994 0 30.03 26.520000000000003" stroke="#933c24" stroke-width="2.6" fill="none" />
-<path d="M-40.81 -36.04Q-74.19999999999999 0 -40.81 36.04 M40.81 -36.04Q74.19999999999999 0 40.81 36.04" stroke="#933c24" stroke-width="2.6" fill="none" />
+<path data-trace="1" pathLength="1" d="M-19.25 -17Q-35 0 -19.25 17 M19.25 -17Q35 0 19.25 17" stroke="#933c24" stroke-width="2.6" fill="none" />
+<path data-trace="2" pathLength="1" d="M-30.03 -26.520000000000003Q-54.599999999999994 0 -30.03 26.520000000000003 M30.03 -26.520000000000003Q54.599999999999994 0 30.03 26.520000000000003" stroke="#933c24" stroke-width="2.6" fill="none" />
+<path data-trace="3" pathLength="1" d="M-40.81 -36.04Q-74.19999999999999 0 -40.81 36.04 M40.81 -36.04Q74.19999999999999 0 40.81 36.04" stroke="#933c24" stroke-width="2.6" fill="none" />
 <path d="M0 8L-41 137 M0 8L41 137 M-30 103L25 83 -17 63H17L-25 83 30 103H-30L37 124H-37L30 103 M-52 137H52" stroke="#193953" stroke-width="2.7" fill="none" />
 <path d="M-40 142H40 M0 23V142" stroke="#193953" stroke-width="1" fill="none" opacity=".7"/>
 </g>
 <text x="455" y="216" font-size="26" stroke="none" fill="#193953" text-anchor="middle">Information channels</text>
-<path d="M553 100H652" stroke="#933c24" stroke-width="2.5" fill="none" />
+<path data-trace="4" pathLength="1" d="M553 100H652" stroke="#933c24" stroke-width="2.5" fill="none" />
 <g transform="translate(660 100) ">
-<path d="M-13 -6L1 0 -13 6 -10 0Z" stroke="#933c24" stroke-width="1" fill="#933c24" />
+<path data-tip="7" d="M-13 -6L1 0 -13 6 -10 0Z" stroke="#933c24" stroke-width="1" fill="#933c24" />
 </g>
 <g transform="translate(705 82) ">
 <path d="M0 0L36 -28H158L127 0Z" stroke="#193953" stroke-width="2.4" fill="#ffe7bd" />
 <path d="M0 0H127V82H0Z M127 82L158 57V-28 M0 9H127L158 -19 M30 -10H116" stroke="#193953" stroke-width="2.4" fill="none" />
 <path d="M47 -11L22 -68 89 -84 110 -11Z" stroke="#193953" stroke-width="2.3" fill="#ffe7bd" />
-<path d="M49 -48L61 -37 81 -67" stroke="#933c24" stroke-width="4.2" fill="none" />
+<path data-trace="5" pathLength="1" d="M49 -48L61 -37 81 -67" stroke="#933c24" stroke-width="4.2" fill="none" />
 <path d="M132 9v61" stroke="#193953" stroke-width="1" fill="none" opacity=".7"/>
 <path d="M135 6.8v61" stroke="#193953" stroke-width="1" fill="none" opacity=".7"/>
 <path d="M138 4.6v61" stroke="#193953" stroke-width="1" fill="none" opacity=".7"/>
@@ -532,27 +532,27 @@
 <path d="M-1 6v7" stroke="#193953" stroke-width="1" fill="none" opacity=".7"/>
 </g>
 </g>
-<path d="M247 100H349" stroke="#933c24" stroke-width="2.5" fill="none" />
+<path data-trace="0" pathLength="1" d="M247 100H349" stroke="#933c24" stroke-width="2.5" fill="none" />
 <g transform="translate(357 100) ">
-<path d="M-13 -6L1 0 -13 6 -10 0Z" stroke="#933c24" stroke-width="1" fill="#933c24" />
+<path data-tip="3" d="M-13 -6L1 0 -13 6 -10 0Z" stroke="#933c24" stroke-width="1" fill="#933c24" />
 </g>
 <g transform="translate(455 31) ">
 <circle cx="0" cy="0" r="8" fill="#933c24" stroke="#933c24" stroke-width="2"/>
-<path d="M-19.25 -17Q-35 0 -19.25 17 M19.25 -17Q35 0 19.25 17" stroke="#933c24" stroke-width="2.6" fill="none" />
-<path d="M-30.03 -26.520000000000003Q-54.599999999999994 0 -30.03 26.520000000000003 M30.03 -26.520000000000003Q54.599999999999994 0 30.03 26.520000000000003" stroke="#933c24" stroke-width="2.6" fill="none" />
-<path d="M-40.81 -36.04Q-74.19999999999999 0 -40.81 36.04 M40.81 -36.04Q74.19999999999999 0 40.81 36.04" stroke="#933c24" stroke-width="2.6" fill="none" />
+<path data-trace="1" pathLength="1" d="M-19.25 -17Q-35 0 -19.25 17 M19.25 -17Q35 0 19.25 17" stroke="#933c24" stroke-width="2.6" fill="none" />
+<path data-trace="2" pathLength="1" d="M-30.03 -26.520000000000003Q-54.599999999999994 0 -30.03 26.520000000000003 M30.03 -26.520000000000003Q54.599999999999994 0 30.03 26.520000000000003" stroke="#933c24" stroke-width="2.6" fill="none" />
+<path data-trace="3" pathLength="1" d="M-40.81 -36.04Q-74.19999999999999 0 -40.81 36.04 M40.81 -36.04Q74.19999999999999 0 40.81 36.04" stroke="#933c24" stroke-width="2.6" fill="none" />
 <path d="M0 8L-41 137 M0 8L41 137 M-30 103L25 83 -17 63H17L-25 83 30 103H-30L37 124H-37L30 103 M-52 137H52" stroke="#193953" stroke-width="2.7" fill="none" />
 <path d="M-40 142H40 M0 23V142" stroke="#193953" stroke-width="1" fill="none" opacity=".7"/>
 </g>
-<path d="M553 100H652" stroke="#933c24" stroke-width="2.5" fill="none" />
+<path data-trace="4" pathLength="1" d="M553 100H652" stroke="#933c24" stroke-width="2.5" fill="none" />
 <g transform="translate(660 100) ">
-<path d="M-13 -6L1 0 -13 6 -10 0Z" stroke="#933c24" stroke-width="1" fill="#933c24" />
+<path data-tip="7" d="M-13 -6L1 0 -13 6 -10 0Z" stroke="#933c24" stroke-width="1" fill="#933c24" />
 </g>
 <g transform="translate(705 82) ">
 <path d="M0 0L36 -28H158L127 0Z" stroke="#193953" stroke-width="2.4" fill="#ffe7bd" />
 <path d="M0 0H127V82H0Z M127 82L158 57V-28 M0 9H127L158 -19 M30 -10H116" stroke="#193953" stroke-width="2.4" fill="none" />
 <path d="M47 -11L22 -68 89 -84 110 -11Z" stroke="#193953" stroke-width="2.3" fill="#ffe7bd" />
-<path d="M49 -48L61 -37 81 -67" stroke="#933c24" stroke-width="4.2" fill="none" />
+<path data-trace="5" pathLength="1" d="M49 -48L61 -37 81 -67" stroke="#933c24" stroke-width="4.2" fill="none" />
 <path d="M132 9v61" stroke="#193953" stroke-width="1" fill="none" opacity=".7"/>
 <path d="M135 6.8v61" stroke="#193953" stroke-width="1" fill="none" opacity=".7"/>
 <path d="M138 4.6v61" stroke="#193953" stroke-width="1" fill="none" opacity=".7"/>

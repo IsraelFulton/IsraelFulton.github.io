@@ -35,6 +35,16 @@ Build and preview the proposed branch before merging. The existing GitHub Pages 
 - `assets/css/` contains the shared and page-specific styles. The illustrations in `assets/images/city/` use the same framing as the links in `_data/landmarks.yml`. The latter stores each link’s destination and percentage coordinates for desktop and mobile.
 - To verify the interactions, open a project from the easel and follow “All projects” back to that sheet. Cycle the newsstand, choose a different piece from the archive, and check that the front page changes. Test the landmarks with keyboard and touch.
 
+### Motion on the easel and newsstand
+
+The page scripts update the selection, URL and screen-reader message before sending a `sheetchange` event. Only Projects and Writing load `assets/js/pager-motion.js`. It skips the local Motion mini import for reduced motion and Data Saver. Without the module, selections change immediately.
+
+On the easel, a path with `pathLength="1"` and `data-trace="0"` draws at the first step. At half speed, each step adds 110 ms. Use `data-tip` for matching arrowheads. Both the full and compact drawings work without these optional attributes. On the newsstand, only the previous front-page engraving is wiped away.
+
+To check a change, page in both directions with the buttons and arrow keys, then repeat with reduced motion. The headline and links should update immediately. A linked selection should open at rest. Check both sides of the 760px drawing breakpoint.
+
+The checked-in `assets/js/motion-mini.js` contains the MIT notice followed by the browser bundle of `export { animate } from "npm:motion@15.1.0/mini";`. To regenerate the bundle, put that line in a temporary `entry.js` and run `deno bundle --no-config --platform browser --minify --output mini.js entry.js` (Deno 2.9.8). Retain the license notice when replacing the bundle. Jekyll and GitHub Pages use the checked-in file directly.
+
 ### Add a project
 
 Copy `_templates/project-case-study.md` into `_projects/<slug>.md`. Replace every bracketed placeholder with verified content and set `published: true` only when ready. Set `featured: true` for homepage inclusion and use `order` to control display. The project URL is `/projects/<filename>/`.

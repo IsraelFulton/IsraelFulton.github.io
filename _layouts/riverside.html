@@ -22,6 +22,9 @@
   {% endunless %}
   {% if page.scene == 'projects' or page.scene == 'writing' or page.scene == 'contact' %}
     <script defer src="{{ '/assets/js/' | append: page.scene | append: '.js' | relative_url }}"></script>
+    {%- unless page.scene == 'contact' %}
+      <script async fetchpriority="low" src="{{ '/assets/js/pager-motion.js' | relative_url }}"></script>
+    {% endunless %}
     <noscript><style>.pager,.action{display:none!important}</style></noscript>
   {% endif %}
 </head>
