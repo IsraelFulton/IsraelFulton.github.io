@@ -4,7 +4,11 @@ subtitle: "First Amendment principles, campaign finance, and capital markets"
 slug: first-amendment
 category: "Law and economics"
 date: 2026-10-27
-last_modified_at: 2026-11-02
+last_modified_at: 2027-01-02
+extra_css:
+  - /assets/css/campaign-finance.css
+extra_js:
+  - /assets/js/campaign-finance.js
 header:
   og_image: /assets/images/social/first-amendment.png
   og_image_alt: "Truthful Representation: Campaign Finance and the First Amendment. Research by Israel Fulton."
@@ -25,6 +29,10 @@ My argument starts with representation. Protecting political speech matters part
 I bring First Amendment theory into conversation with information economics and develop a stylized model of a winner-take-all election. Under the model's assumptions, a dominant spender can influence undecided voters through control of information channels, shifting the outcome without a change in voters' underlying preferences.
 
 The distinction between persuasive arguments and dominance over the channels carrying them is central to the paper. It gives a reason to examine the timing, sources, and visibility of political spending alongside the protection of speech itself.
+
+The interactive model below illustrates that mechanism in a three-candidate race where Candidate C begins ahead 40–30–30. Move the spending slider to see how quickly channel saturation flips a plurality outcome, then switch on real-time disclosure to see how counter-speech changes the threshold. You can also open the [standalone version of the calculator]({{ '/interactive-campaign-finance/' | relative_url }}).
+
+{% include campaign-finance-calculator.html %}
 
 From that framework, I develop three proposals: real-time, machine-readable disclosure of corporate election spending; shareholder authorization for large political expenditures; and an anti-fraud rule for election communications modeled on securities regulation. The aim is to make political influence easier to scrutinize and corporate spending more accountable to the people whose resources fund it.
 

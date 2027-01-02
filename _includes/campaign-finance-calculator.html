@@ -1,0 +1,63 @@
+<section class="cf-calc" id="model" aria-labelledby="cf-calc-heading">
+  <p class="cf-kicker" id="cf-calc-heading">Interactive model</p>
+
+  <div class="cf-chart" role="img" aria-label="Bar chart showing vote shares for Candidates A, B, and C">
+    <div class="cf-bars" id="cf-bars">
+      <div class="cf-col">
+        <div class="cf-track">
+          <span class="cf-pct" id="cf-pct-a">30%</span>
+          <div class="cf-bar" id="cf-bar-a" style="height: 50%;"></div>
+        </div>
+        <div class="cf-label">A</div>
+        <div class="cf-sub">(funded)</div>
+      </div>
+      <div class="cf-col">
+        <div class="cf-track">
+          <span class="cf-pct" id="cf-pct-b">30%</span>
+          <div class="cf-bar" id="cf-bar-b" style="height: 50%;"></div>
+        </div>
+        <div class="cf-label">B</div>
+        <div class="cf-sub" aria-hidden="true">&nbsp;</div>
+      </div>
+      <div class="cf-col">
+        <div class="cf-track">
+          <span class="cf-pct" id="cf-pct-c">40%</span>
+          <div class="cf-bar is-winner" id="cf-bar-c" style="height: 66.7%;"></div>
+        </div>
+        <div class="cf-label">C</div>
+        <div class="cf-sub">(deliberative winner)</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="cf-callout" id="cf-callout" aria-live="polite">Without spending, <strong>Candidate C</strong> would win 40–30–30.</p>
+
+  <div class="cf-controls">
+    <div class="cf-slider-block">
+      <label class="cf-slider-label" for="cf-spend">
+        <span>Spending by dominant backer of A</span>
+        <span class="cf-val" id="cf-spend-val">$0M</span>
+      </label>
+      <input class="cf-range" type="range" id="cf-spend" min="0" max="300" value="0" step="5">
+      <p class="cf-hint">
+        Diminishing-returns persuasion: each additional dollar moves fewer voters than the last.
+        <button type="button" id="cf-demo-btn" class="cf-demo-btn">See how little it takes to flip the outcome →</button>
+      </p>
+    </div>
+
+    <div class="cf-toggle-row">
+      <div class="cf-toggle-text">
+        <div class="cf-toggle-title" id="cf-disclosure-label">Real-time disclosure + counter-speech</div>
+        <p class="cf-toggle-sub">When spending is visible immediately, opposing voices and press scrutiny mobilize. Persuasion yield drops.</p>
+      </div>
+      <label class="cf-switch">
+        <input type="checkbox" id="cf-disclosure" aria-labelledby="cf-disclosure-label">
+        <span class="cf-switch-track" aria-hidden="true"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="cf-readout" id="cf-readout">
+    <span class="cf-k">δ(s)</span> = the share of the electorate shifted toward A. Uses <code>α(1 − e<sup>−βs</sup>)</code> with α = 0.22, β = 0.012. Disclosure multiplies δ by (1 − λ), where λ = 0.85.
+  </div>
+</section>

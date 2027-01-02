@@ -21,6 +21,11 @@
   {% endif %}
   {% assign style = page.scene | default: 'article' %}
   <link rel="stylesheet" href="{{ '/assets/css/' | append: style | append: '.css' | relative_url }}">
+  {% if page.extra_css %}
+    {% for href in page.extra_css %}
+      <link rel="stylesheet" href="{{ href | relative_url }}">
+    {% endfor %}
+  {% endif %}
   {% unless page.scene == 'contact' %}
     <link rel="stylesheet" href="{{ '/assets/css/footer.css' | relative_url }}">
   {% endunless %}
@@ -30,6 +35,11 @@
       <script async fetchpriority="low" src="{{ '/assets/js/pager-motion.js' | relative_url }}"></script>
     {% endunless %}
     <noscript><style>.pager,.action{display:none!important}</style></noscript>
+  {% endif %}
+  {% if page.extra_js %}
+    {% for src in page.extra_js %}
+      <script defer src="{{ src | relative_url }}"></script>
+    {% endfor %}
   {% endif %}
 </head>
 <body>

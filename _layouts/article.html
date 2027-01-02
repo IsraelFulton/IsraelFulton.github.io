@@ -3,7 +3,7 @@ layout: riverside
 ---
 <article aria-labelledby="title">
   <div class="heading">
-    {% if page.collection == 'projects' %}
+    {% if page.collection == 'projects' or page.category %}
       <p class="kind">{{ page.category | escape }}</p>
     {% elsif page.show_date and page.date %}
       <p class="kind">{% include publication-date.html date=page.date %}</p>
@@ -14,8 +14,11 @@ layout: riverside
     {% if page.subtitle %}<p class="subtitle">{{ page.subtitle | escape }}</p>{% endif %}
   </div>
   <div class="prose">{{ content | replace: '<th>', '<th scope="col">' }}</div>
-  {% if page.collection == 'projects' or page.collection == 'posts' %}
-    {% if page.collection == 'projects' %}
+  {% if page.collection == 'projects' or page.collection == 'posts' or page.return_url %}
+    {% if page.return_url %}
+      {% assign back = page.return_url %}
+      {% assign label = page.return_label | default: 'Back' %}
+    {% elsif page.collection == 'projects' %}
       {% assign back = '/projects/?project=' | append: page.slug %}
       {% assign label = 'All projects' %}
     {% else %}

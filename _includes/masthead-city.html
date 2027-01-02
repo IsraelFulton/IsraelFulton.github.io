@@ -1,4 +1,4 @@
-{% assign section = page.scene %}
+{% assign section = page.section | default: page.scene %}
 {% if page.collection == 'projects' %}{% assign section = 'projects' %}{% endif %}
 {% if page.collection == 'posts' %}{% assign section = 'writing' %}{% endif %}
 <header class="frame" id="top">

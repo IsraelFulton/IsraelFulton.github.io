@@ -21,6 +21,7 @@ Atom feed: {{ '/feed.xml' | absolute_url }}
 ## Projects
 {% assign published_projects = site.projects | where_exp: "p", "p.published != false" | sort: "order" %}{% for project in published_projects %}
 - [{{ project.title }}]({{ project.url | absolute_url }}){% if project.category %} ({{ project.category }}{% if project.date %}, {{ project.date | date: "%Y-%m-%d" }}{% endif %}){% endif %}: {{ project.summary | default: project.excerpt | strip_newlines | strip }}{% if project.paper_url %} [Download PDF]({{ project.paper_url | absolute_url }}){% endif %}{% endfor %}
+- [Flip an Election With Spending]({{ '/interactive-campaign-finance/' | absolute_url }}) (Interactive · Campaign Finance): Stylized interactive model of how concentrated political spending shifts a three-candidate election and how real-time disclosure counteracts it.
 
 ## Selected Writing
 {% for essay in site.data.writing %}
