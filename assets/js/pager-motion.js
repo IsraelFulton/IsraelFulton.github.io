@@ -19,8 +19,11 @@
   window.addEventListener('pagehide', clear);
   window.addEventListener('popstate', clear);
 
+  const playbackRate = 0.5;
   function play(node, property, frames, duration, delay = 0, temporary = false) {
-    const controls = animate(node, { [property]: frames }, { duration, delay, ease: 'easeOut' });
+    const controls = animate(node, { [property]: frames }, {
+      duration: duration / playbackRate, delay: delay / playbackRate, ease: 'easeOut'
+    });
     const finish = () => {
       if (!running.delete(finish)) return;
       controls.cancel();
