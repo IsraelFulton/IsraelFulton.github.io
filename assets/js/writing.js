@@ -14,6 +14,7 @@
     return Math.max(0,issues.findIndex(el=>el.dataset.id===slug));
   };
   function show(index,save=true) {
+    const previous=active;
     active=(index+n)%n;
     const focus=document.activeElement.closest('.paper')?.dataset.slot;
     for(let slot=0;slot<n;slot++){
@@ -23,9 +24,6 @@
       paper.hidden=slot>2;
       paper.dataset.slot=slot;
       stand.append(paper);
-      if(save && slot<3 && !motion.matches){
-        paper.animate?.([{opacity:.4},{opacity:1}],{duration:230,easing:'ease-out'});
-      }
       briefs[i].hidden=!front;
       rows[i].classList.toggle('current',front);
       const choose=rows[i].querySelector('button');
@@ -40,6 +38,9 @@
     url.searchParams.set('issue',issues[active].dataset.id);
     url.hash='';
     try { history.replaceState(null,'',url) } catch {}
+    if(active!==previous)issues[active].dispatchEvent(new CustomEvent('sheetchange',{
+      bubbles:true,detail:{previous:issues[previous],direction:Math.sign(index-previous)}
+    }));
   }
   const pager=document.querySelector('.pager');
   if(n<2)pager.hidden=true;

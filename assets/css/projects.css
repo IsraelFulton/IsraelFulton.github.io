@@ -45,8 +45,8 @@ h1 {font-size:clamp(60px,5.45vw,88px);letter-spacing:-.056em;line-height:.96}
 .item.current .action {font-style:italic;color:var(--muted)}
 .sr {position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){
- .print.reveal {animation:ink .26s ease-out both}
- @keyframes ink {from{opacity:.05}to{opacity:1}}
+ .print [data-trace] {stroke-dasharray:1.01 1.2}
+ .print .median {transform-box:fill-box;transform-origin:center}
  .step:hover .arrow {transform:translateX(var(--nudge,3px))}
  .step .arrow {transition:transform .2s}
  #prev {--nudge:-3px}
