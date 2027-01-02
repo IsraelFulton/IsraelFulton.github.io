@@ -12,7 +12,7 @@ header:
   og_image_height: 630
 featured: true
 order: 1
-excerpt: "I tracked resale prices before a Ken Carson show, then used July and August concert data to test when waiting pays off."
+excerpt: "An empirical study of nearly 1,000 U.S. concerts testing whether waiting lowers resale ticket prices—and why simple inventory signals fall short."
 summary: "After getting a deal on a Ken Carson ticket, I tested whether waiting paid off at other shows. In July and August, about a third of concerts got more than 10% cheaper in the final week, while more than a quarter got more than 10% more expensive."
 paper_url: /assets/papers/ken-carson-ticket-study.pdf
 ---

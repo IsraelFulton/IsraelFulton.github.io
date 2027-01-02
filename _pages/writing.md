@@ -8,7 +8,7 @@ header:
   og_image_alt: "Limiting Factors — Essays by Israel Fulton on economics, technology, institutions, and culture."
   og_image_width: 1200
   og_image_height: 630
-excerpt: "Essays and research by Israel Fulton on economics, artificial intelligence, international affairs, climate, and energy, including Limiting Factors."
+excerpt: "Essays by Israel Fulton in Limiting Factors on economics, technology, institutions, economic networks, and culture."
 ---
 
 <details class="archive-note">

@@ -8,5 +8,5 @@ header:
   og_image_alt: "Empirical studies and data tools by Israel Fulton — Quantitative analysis, data pipelines, and interactive work."
   og_image_width: 1200
   og_image_height: 630
-excerpt: "My pro bono work with an after-school program and my research on concert ticket prices and campaign finance."
+excerpt: "Empirical studies and data tools by Israel Fulton: quantitative analysis, data pipelines, and interactive work."
 ---

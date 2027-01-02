@@ -16,7 +16,7 @@ header:
   og_image_height: 630
 featured: true
 order: 2
-excerpt: "I examine what securities regulation can contribute to campaign finance, drawing on First Amendment theory, information economics, and a stylized election model."
+excerpt: "Applying First Amendment theory, information economics, and securities-style disclosure and anti-fraud rules to corporate political spending."
 summary: "Why do we expect timely disclosure in securities markets yet tolerate so much opacity in corporate political spending? I use First Amendment theory, information economics, and a stylized election model to argue for disclosure, shareholder authorization, and anti-fraud rules designed to preserve political expression."
 ---
 

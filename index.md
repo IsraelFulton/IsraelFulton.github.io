@@ -7,7 +7,7 @@ header:
   og_image_alt: "Israel Fulton — Economics, institutions, and technology."
   og_image_width: 1200
   og_image_height: 630
-excerpt: "Israel Fulton is an analyst at Analysis Group in Washington, D.C. Explore his research and writing on economics, artificial intelligence, and institutions."
+excerpt: "Israel Fulton is an economic consultant in Washington, D.C. Research, essays, and projects on economics, institutions, technology, and culture."
 ---
 
 <p class="intro">I’m Israel Fulton, an economic consultant in Washington, D.C., and a humanist by disposition.</p>

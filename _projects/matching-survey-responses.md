@@ -10,7 +10,7 @@ header:
   og_image_height: 630
 featured: true
 order: 0
-excerpt: "I helped a nonprofit after-school program match survey responses across school years and gave staff a way to review uncertain matches in Google Sheets."
+excerpt: "A pro bono Google Sheets and Apps Script pipeline reconciling 600+ nonprofit survey responses with auditable backups and staff review controls."
 summary: "I worked with a pro bono team to help an after-school program reconcile surveys from more than 600 respondents. I built a process in Google Sheets so staff could handle new responses and review uncertain matches themselves."
 ---
 
